@@ -1,0 +1,110 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ApiCodeSwitcher from '@/components/islands/ApiCodeSwitcher';
+import { SITE } from '@/data/site';
+
+const sampleResponse = `{
+  "email": "alex@acme-corp.com",
+  "reachability": "valid",
+  "score": 100,
+  "syntax_valid": true,
+  "disposable": false,
+  "catch_all": false,
+  "mx_found": true
+}`;
+
+const hmacExample = `import crypto from "node:crypto";
+
+export function verifySyferWebhook(rawBody, signatureHeader, webhookSecret) {
+  const expected = crypto
+    .createHmac("sha256", webhookSecret)
+    .update(rawBody)
+    .digest("hex");
+  return crypto.timingSafeEqual(
+    Buffer.from(signatureHeader),
+    Buffer.from(expected)
+  );
+}`;
+---
+
+<BaseLayout
+  title={`Developer REST API — ${SITE.name}`}
+  description="Integrate real-time single, batch JSON, and bulk CSV email verification into any stack using X-API-Key."
+>
+  <section class="corp-hero-surface border-b border-slate-200 dark:border-slate-800">
+    <div class="mx-auto max-w-6xl px-4 pt-9 pb-12 sm:px-6" data-reveal>
+      <p data-i18n="api.eyebrow" class="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-400">
+        REST API Reference
+      </p>
+      <h1 class="mt-2 max-w-3xl text-4xl font-bold text-slate-900 dark:text-white sm:text-5xl">
+        Built for backend engineers and signup pipelines.
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
+        Base URL: <code class="rounded border border-slate-200 bg-white px-2 py-0.5 font-mono text-xs text-slate-900 dark:border-slate-700 dark:bg-[#0d1b2e] dark:text-slate-100">{SITE.apiBaseUrl}</code>. Authenticate requests with the <code class="rounded border border-slate-200 bg-white px-2 py-0.5 font-mono text-xs text-brand-700 dark:border-slate-700 dark:bg-[#0d1b2e] dark:text-brand-300">X-API-Key</code> header generated in your workspace.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={SITE.apiKeysUrl}
+          class="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-400"
+        >
+          Generate API Key →
+        </a>
+        <a
+          href="/integrations"
+          class="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0d1b2e] dark:text-slate-200 dark:hover:bg-[#13253e]"
+        >
+          View CRM &amp; Webhook Docs
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div id="endpoints" data-reveal>
+      <ApiCodeSwitcher client:load />
+    </div>
+
+    <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      <div class="corp-card rounded-xl p-6" data-reveal="left">
+        <h2 class="text-base font-semibold text-slate-900 dark:text-white">Core Endpoints</h2>
+        <div class="mt-4 space-y-3 text-xs">
+          <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-[#07111f]">
+            <div class="font-mono font-semibold text-brand-700 dark:text-brand-400">POST /api/v1/verify/single</div>
+            <p class="mt-1 text-slate-600 dark:text-slate-300">Synchronous single-address verification for signup &amp; lead forms.</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-[#07111f]">
+            <div class="font-mono font-semibold text-brand-700 dark:text-brand-400">POST /api/v1/verify/batch</div>
+            <p class="mt-1 text-slate-600 dark:text-slate-300">JSON array verification designed for Zapier, Make, n8n, and backend jobs.</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-[#07111f]">
+            <div class="font-mono font-semibold text-brand-700 dark:text-brand-400">POST /api/v1/verify/bulk</div>
+            <p class="mt-1 text-slate-600 dark:text-slate-300">Multipart CSV upload dispatched across distributed IPv4 edge workers.</p>
+          </div>
+          <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-[#07111f]">
+            <div class="font-mono font-semibold text-brand-700 dark:text-brand-400">GET /api/v1/user/jobs/:id</div>
+            <p class="mt-1 text-slate-600 dark:text-slate-300">Poll job status, counts, and completion state programmatically.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="corp-code-panel rounded-xl p-6" data-reveal="right">
+        <div class="font-mono text-xs font-semibold uppercase tracking-wider text-brand-300">
+          Example Verification JSON
+        </div>
+        <pre class="mt-3 overflow-x-auto font-mono text-xs leading-relaxed text-slate-200"><code>{sampleResponse}</code></pre>
+      </div>
+    </div>
+
+    <div id="webhooks" class="corp-code-panel mt-8 rounded-xl p-6" data-reveal>
+      <div>
+        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-brand-300">
+          Webhook Security
+        </span>
+        <h2 class="mt-1 text-base font-semibold text-white">
+          Verify <code class="font-mono text-sm">X-Syfer-Signature</code> (HMAC-SHA256)
+        </h2>
+      </div>
+      <pre class="mt-4 overflow-x-auto font-mono text-xs leading-relaxed text-slate-200"><code>{hmacExample}</code></pre>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,62 @@
+---
+import { SITE } from '@/data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-[#050d18] dark:text-slate-400">
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+    <div class="grid gap-10 md:grid-cols-5">
+      <div class="md:col-span-2">
+        <a href="/" class="inline-flex items-center rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500/40">
+          <img src="/logo.png" alt="SYFER25" class="h-8 w-auto object-contain dark:hidden" />
+          <img src="/logo-white.png" alt="SYFER25" class="hidden h-8 w-auto object-contain dark:block" />
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          Enterprise email verification and list hygiene powered by {SITE.engineName}. Strict IPv4 SMTP verification with transparent scoring.
+        </p>
+        <p class="mt-3 text-xs font-medium text-slate-500 dark:text-slate-400">
+          Portal: <a href={SITE.portalUrl} class="text-brand-700 hover:underline dark:text-brand-400">evapp.syfer25.com</a>
+        </p>
+      </div>
+
+      <div>
+        <h3 data-i18n="footer.product" class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white">Product</h3>
+        <ul class="mt-3 space-y-2.5 text-sm">
+          <li><a href="/features" data-i18n="nav.features" class="hover:text-brand-700 dark:hover:text-brand-300">Features</a></li>
+          <li><a href="/integrations" data-i18n="nav.integrations" class="hover:text-brand-700 dark:hover:text-brand-300">Integrations</a></li>
+          <li><a href="/pricing" data-i18n="nav.pricing" class="hover:text-brand-700 dark:hover:text-brand-300">Pricing</a></li>
+          <li><a href="/security" data-i18n="nav.security" class="hover:text-brand-700 dark:hover:text-brand-300">Security</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 data-i18n="footer.developers" class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white">Developers</h3>
+        <ul class="mt-3 space-y-2.5 text-sm">
+          <li><a href="/api" class="hover:text-brand-700 dark:hover:text-brand-300">REST API Reference</a></li>
+          <li><a href="/api#endpoints" class="hover:text-brand-700 dark:hover:text-brand-300">Single, Batch &amp; Bulk</a></li>
+          <li><a href="/api#webhooks" class="hover:text-brand-700 dark:hover:text-brand-300">HMAC Webhooks</a></li>
+          <li><a href={SITE.apiKeysUrl} class="hover:text-brand-700 dark:hover:text-brand-300">API Keys Console</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 data-i18n="footer.account" class="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-white">Account</h3>
+        <ul class="mt-3 space-y-2.5 text-sm">
+          <li><a href={SITE.loginUrl} data-i18n="nav.signin" class="hover:text-brand-700 dark:hover:text-brand-300">Sign in</a></li>
+          <li><a href={SITE.registerUrl} data-i18n="nav.start" class="hover:text-brand-700 dark:hover:text-brand-300">Start free</a></li>
+          <li><a href={`${SITE.portalUrl}/dashboard/verify`} class="hover:text-brand-700 dark:hover:text-brand-300">Verify emails</a></li>
+          <li><a href={`${SITE.portalUrl}/dashboard/results`} class="hover:text-brand-700 dark:hover:text-brand-300">Job reports</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400 sm:flex-row sm:items-center">
+      <span>&copy; {year} {SITE.name}. Built on {SITE.engineName}.</span>
+      <div class="flex items-center gap-5">
+        <a href="/security" class="hover:text-slate-900 dark:hover:text-white">Security &amp; Privacy</a>
+        <a href="/features" class="hover:text-slate-900 dark:hover:text-white">Scoring Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>

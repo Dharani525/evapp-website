@@ -1,0 +1,583 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PipelineSection from '@/components/PipelineSection.astro';
+import IntegrationsGrid from '@/components/IntegrationsGrid.astro';
+import EcosystemMarquee from '@/components/EcosystemMarquee.astro';
+import EmailVerifierDemo from '@/components/islands/EmailVerifierDemo';
+import ApiCodeSwitcher from '@/components/islands/ApiCodeSwitcher';
+import ProductShowcaseCarousel from '@/components/islands/ProductShowcaseCarousel';
+import DeliverabilityCharts from '@/components/islands/DeliverabilityCharts';
+import InteractiveWorkspaceScreens from '@/components/islands/InteractiveWorkspaceScreens';
+import { CAPABILITIES, SCORE_TIERS } from '@/data/features';
+import { PRICING_PLANS } from '@/data/pricing';
+import { SITE } from '@/data/site';
+
+const SAMPLE_REPORT_ROWS = [
+  { email: 'sarah.chen@northstar.io', status: 'Valid', score: 100, signal: 'deliverable_mailbox', transport: 'IPv4 tcp4:25' },
+  { email: 'sales@enterprise-hub.com', status: 'Risky', score: 50, signal: 'catch_all_domain', transport: 'IPv4 tcp4:25' },
+  { email: 'temp99@mailinator.com', status: 'Invalid', score: 0, signal: 'disposable_domain', transport: 'Shielded (Pre-SMTP)' },
+  { email: 'mark.davis@gmial.com', status: 'Invalid', score: 0, signal: 'domain_typo_detected', transport: 'MX Not Found' },
+];
+---
+
+<BaseLayout>
+  <!-- Modern SaaS Hero -->
+  <section class="corp-hero-surface relative overflow-hidden border-b border-slate-200 dark:border-slate-800/80">
+    <div class="relative mx-auto max-w-6xl px-4 pt-9 pb-14 sm:px-6 lg:pt-12 lg:pb-16">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-6" data-reveal="left">
+          <div class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/85 px-3.5 py-1 text-xs font-semibold text-brand-700 shadow-sm backdrop-blur-sm dark:border-brand-500/35 dark:bg-brand-950/60 dark:text-brand-300">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-brand-500 dark:bg-sky-400"></span>
+            <span data-i18n="hero.badge">{SITE.engineName} • Enterprise Email Verification</span>
+          </div>
+
+          <h1
+            data-i18n="hero.title"
+            class="mt-5 font-display text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl sm:leading-[1.09]"
+          >
+            Accurate email verification built for{' '}
+            <span class="bg-gradient-to-r from-brand-600 to-sky-500 bg-clip-text text-transparent dark:from-brand-400 dark:to-sky-300">
+              deliverability trust.
+            </span>
+          </h1>
+
+          <p
+            data-i18n="hero.subtitle"
+            class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg"
+          >
+            Eliminate hard bounces, block disposable signups, and clean bulk lists or real-time forms using distributed IPv4 SMTP handshakes—with zero speculative catch-all guessing.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href={SITE.registerUrl}
+              data-i18n="hero.ctaPrimary"
+              class="inline-flex items-center justify-center rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-6px_rgba(37,99,235,0.5)] transition hover:-translate-y-0.5 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-400"
+            >
+              Start verifying free
+            </a>
+            <a
+              href="/api"
+              data-i18n="hero.ctaSecondary"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white/90 px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm backdrop-blur-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0c1426]/90 dark:text-slate-200 dark:hover:bg-[#13203b]"
+            >
+              API documentation
+            </a>
+          </div>
+
+          <div class="mt-8 grid grid-cols-3 gap-4 border-t border-slate-200/80 pt-6 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+            <div>
+              <div data-i18n="hero.trust1Title" class="font-semibold text-slate-900 dark:text-white">IPv4-Only SMTP</div>
+              <div data-i18n="hero.trust1Sub" class="mt-0.5 text-slate-500 dark:text-slate-400">Clean tcp4 reputation</div>
+            </div>
+            <div>
+              <div data-i18n="hero.trust2Title" class="font-semibold text-slate-900 dark:text-white">Honest Catch-All</div>
+              <div data-i18n="hero.trust2Sub" class="mt-0.5 text-slate-500 dark:text-slate-400">No fabricated scores</div>
+            </div>
+            <div>
+              <div data-i18n="hero.trust3Title" class="font-semibold text-slate-900 dark:text-white">GDPR &amp; 2FA</div>
+              <div data-i18n="hero.trust3Sub" class="mt-0.5 text-slate-500 dark:text-slate-400">Multi-tenant isolation</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative lg:col-span-6" data-reveal="right">
+          <div class="relative">
+            <EmailVerifierDemo client:load registerUrl={SITE.registerUrl} />
+
+            <!-- Unified Telemetry Strip -->
+            <div class="mt-3 grid grid-cols-3 divide-x divide-slate-200/80 rounded-xl border border-slate-200/90 bg-white/95 py-2.5 shadow-sm backdrop-blur-sm dark:divide-slate-800 dark:border-slate-800 dark:bg-[#0c1426]">
+              <div class="px-3.5">
+                <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Transport</div>
+                <div class="mt-0.5 font-mono text-xs font-semibold text-brand-700 dark:text-brand-300">IPv4 tcp4:25</div>
+              </div>
+              <div class="px-3.5">
+                <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Deduplication</div>
+                <div class="mt-0.5 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400">Free Pre-Check</div>
+              </div>
+              <div class="px-3.5">
+                <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Webhooks</div>
+                <div class="mt-0.5 font-mono text-xs font-semibold text-slate-900 dark:text-white">HMAC-SHA256</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benchmark Strip + Unified Ecosystem Marquee -->
+  <section class="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-[#060b16]">
+    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div class="grid grid-cols-2 gap-6 divide-slate-200 dark:divide-slate-800 md:grid-cols-4 md:divide-x">
+        <div class="md:pr-6">
+          <div data-i18n="stats.1Title" class="font-display text-2xl font-bold text-brand-600 dark:text-brand-400">6 Stages</div>
+          <div data-i18n="stats.1Sub" class="mt-1 text-xs font-medium text-slate-600 dark:text-slate-400">Syntax to live SMTP handshake</div>
+        </div>
+        <div class="md:px-6">
+          <div data-i18n="stats.2Title" class="font-display text-2xl font-bold text-slate-900 dark:text-white">100 / 50 / 0</div>
+          <div data-i18n="stats.2Sub" class="mt-1 text-xs font-medium text-slate-600 dark:text-slate-400">Transparent 3-tier scoring</div>
+        </div>
+        <div class="md:px-6">
+          <div data-i18n="stats.3Title" class="font-display text-2xl font-bold text-slate-900 dark:text-white">418+ Zones</div>
+          <div data-i18n="stats.3Sub" class="mt-1 text-xs font-medium text-slate-600 dark:text-slate-400">Full IANA report formatting</div>
+        </div>
+        <div class="md:pl-6">
+          <div data-i18n="stats.4Title" class="font-display text-2xl font-bold text-slate-900 dark:text-white">160+ Currencies</div>
+          <div data-i18n="stats.4Sub" class="mt-1 text-xs font-medium text-slate-600 dark:text-slate-400">ISO 4217 workspace billing</div>
+        </div>
+      </div>
+
+      <div class="mt-7 border-t border-slate-100 pt-5 dark:border-slate-800/80">
+        <div class="mb-2 flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            Works seamlessly across your stack
+          </span>
+          <a href="/integrations" class="text-xs font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400">
+            All connectors →
+          </a>
+        </div>
+        <EcosystemMarquee />
+      </div>
+    </div>
+  </section>
+
+  <!-- Adaptive Light/Dark SaaS Auto-Carousel Showcase -->
+  <section class="border-b border-slate-200 bg-slate-50/75 py-20 dark:border-slate-800 dark:bg-[#081022]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end" data-reveal>
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+            Platform Walkthrough
+          </p>
+          <h2 class="mt-2 font-display text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">
+            One workspace for bulk hygiene, edge SMTP &amp; CRM sync.
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Explore how Syfer pairs distributed IPv4 verification infrastructure with real-time dashboards and automated connectors.
+          </p>
+        </div>
+        <a
+          href={SITE.registerUrl}
+          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 shadow-sm transition hover:border-brand-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0c1426] dark:text-white dark:hover:border-brand-400 dark:hover:bg-[#122242]"
+        >
+          Launch workspace →
+        </a>
+      </div>
+
+      <div data-reveal>
+        <ProductShowcaseCarousel client:visible />
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Workspace UI Screens -->
+  <section class="border-b border-slate-200 bg-white py-20 dark:border-slate-800 dark:bg-[#060b16]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end" data-reveal>
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+            Interactive Workspace
+          </p>
+          <h2 class="mt-2 font-display text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">
+            Test the Syfer dashboard screens live.
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Filter bulk CSV results, toggle CRM auto-suppression rules, inspect live IPv4 SMTP traces, and explore signed HMAC webhook payloads right here.
+          </p>
+        </div>
+        <a
+          href={SITE.portalUrl}
+          class="text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300"
+        >
+          Open full portal →
+        </a>
+      </div>
+
+      <div data-reveal>
+        <InteractiveWorkspaceScreens client:visible />
+      </div>
+    </div>
+  </section>
+
+  <!-- Graphical Hygiene Funnel Simulator + Auditable Report -->
+  <section class="bg-slate-50/75 py-20 dark:bg-[#081022]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end" data-reveal>
+        <div class="max-w-2xl">
+          <p data-i18n="report.eyebrow" class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+            Deliverability Analytics &amp; Actionable Output
+          </p>
+          <h2 data-i18n="report.title" class="mt-2 font-display text-3xl font-bold text-slate-900 dark:text-white">
+            Clear, auditable results for every list and API call.
+          </h2>
+          <p data-i18n="report.subtitle" class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Inspect live traffic routing from raw lists into Valid (100), Risky (50), and Blocked (0) buckets, compare campaign lift, and audit every diagnostic signal.
+          </p>
+        </div>
+        <a href="/features" data-i18n="report.link" class="text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300">
+          Review scoring standard →
+        </a>
+      </div>
+
+      <!-- New Interactive Funnel Flow & Column Simulator -->
+      <div class="mt-8" data-reveal>
+        <DeliverabilityCharts client:visible />
+      </div>
+
+      <!-- Sample Verification Table -->
+      <div class="corp-card mt-7 overflow-hidden rounded-2xl" data-reveal>
+        <div class="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3.5 dark:border-slate-800 dark:bg-[#0a1224]">
+          <div class="text-xs font-semibold text-slate-700 dark:text-slate-200">
+            Bulk Verification Sample — <span class="font-mono text-slate-500 dark:text-slate-400">q4_prospects.csv</span>
+          </div>
+          <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600 dark:border-slate-700 dark:bg-[#0c1426] dark:text-slate-300">
+            Free deduplication enabled
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="border-b border-slate-200 bg-white text-xs font-semibold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-[#0c1426] dark:text-slate-400">
+              <tr>
+                <th class="px-5 py-3">Email Address</th>
+                <th class="px-5 py-3">Verdict</th>
+                <th class="px-5 py-3">Score</th>
+                <th class="px-5 py-3">Signal</th>
+                <th class="px-5 py-3">Verification Path</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 bg-white dark:divide-slate-800 dark:bg-[#0c1426]">
+              {
+                SAMPLE_REPORT_ROWS.map((row) => {
+                  const badge =
+                    row.status === 'Valid'
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
+                      : row.status === 'Risky'
+                        ? 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800'
+                        : 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800';
+                  return (
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-[#111c36]">
+                      <td class="px-5 py-3.5 font-mono text-xs text-slate-900 dark:text-slate-100">{row.email}</td>
+                      <td class="px-5 py-3.5">
+                        <span class={`inline-flex rounded-md border px-2 py-0.5 text-xs font-semibold ${badge}`}>
+                          {row.status}
+                        </span>
+                      </td>
+                      <td class="px-5 py-3.5 font-mono text-xs font-semibold text-slate-900 dark:text-white">{row.score}</td>
+                      <td class="px-5 py-3.5 font-mono text-xs text-slate-600 dark:text-slate-300">{row.signal}</td>
+                      <td class="px-5 py-3.5 text-xs text-slate-600 dark:text-slate-400">{row.transport}</td>
+                    </tr>
+                  );
+                })
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3-Tier Scoring Summary Cards -->
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        {
+          SCORE_TIERS.map((tier, idx) => {
+            const pillClass =
+              tier.tone === 'teal'
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800'
+                : tier.tone === 'amber'
+                  ? 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800'
+                  : 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800';
+            return (
+              <div class="corp-card rounded-xl p-6" data-reveal data-delay={String(idx * 60)}>
+                <div class="flex items-center justify-between">
+                  <span class={`rounded-md border px-2.5 py-0.5 text-xs font-semibold ${pillClass}`}>
+                    {tier.label}
+                  </span>
+                  <span class="font-mono text-lg font-bold text-slate-900 dark:text-white">{tier.score}</span>
+                </div>
+                <p class="mt-3.5 text-sm font-medium text-slate-900 dark:text-white">{tier.meaning}</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{tier.guidance}</p>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll-Synced 6-Stage Pipeline -->
+  <div class="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-[#060b16]">
+    <PipelineSection compact={true} />
+  </div>
+
+  <!-- SaaS Bento Capabilities Grid -->
+  <section class="border-t border-slate-200 bg-slate-50/70 py-20 dark:border-slate-800 dark:bg-[#081022]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl" data-reveal>
+        <p data-i18n="cap.eyebrow" class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+          Platform Capabilities
+        </p>
+        <h2 data-i18n="cap.title" class="mt-2 font-display text-3xl font-bold text-slate-900 dark:text-white">
+          Built for marketing operations and engineering teams.
+        </h2>
+      </div>
+
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          CAPABILITIES.map((cap, idx) => {
+            const isFeatured = idx === 0 || idx === 4;
+            return (
+              <div
+                class={`corp-card flex flex-col justify-between rounded-2xl p-6 ${
+                  isFeatured ? 'lg:col-span-2 bg-gradient-to-br from-white to-brand-50/45 dark:from-[#0c1426] dark:to-[#0d1c38]' : ''
+                }`}
+                data-reveal
+                data-delay={String(idx * 50)}
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex rounded-md bg-brand-50 px-2.5 py-1 text-[11px] font-semibold text-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
+                      {cap.badge}
+                    </span>
+                    {idx === 0 && (
+                      <span class="font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                        0 credits on duplicates
+                      </span>
+                    )}
+                    {idx === 4 && (
+                      <span class="font-mono text-[11px] font-medium text-brand-700 dark:text-brand-300">
+                        tcp4:25 pooled fleet
+                      </span>
+                    )}
+                  </div>
+                  <h3 class="mt-4 font-display text-lg font-semibold text-slate-900 dark:text-white">{cap.title}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{cap.description}</p>
+                </div>
+
+                {idx === 0 && (
+                  <div class="mt-5 grid grid-cols-3 gap-2 border-t border-slate-100 pt-4 dark:border-slate-800/80">
+                    <div class="rounded-lg bg-slate-50 px-3 py-2 dark:bg-[#070d1b]">
+                      <div class="font-mono text-[10px] text-slate-400">INPUT</div>
+                      <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">CSV / XLSX</div>
+                    </div>
+                    <div class="rounded-lg bg-slate-50 px-3 py-2 dark:bg-[#070d1b]">
+                      <div class="font-mono text-[10px] text-slate-400">FILTER</div>
+                      <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Auto Dedup</div>
+                    </div>
+                    <div class="rounded-lg bg-slate-50 px-3 py-2 dark:bg-[#070d1b]">
+                      <div class="font-mono text-[10px] text-slate-400">EXPORT</div>
+                      <div class="text-xs font-semibold text-brand-600 dark:text-brand-300">Segmented</div>
+                    </div>
+                  </div>
+                )}
+
+                {idx === 4 && (
+                  <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 font-mono text-[11px] dark:border-slate-800/80">
+                    <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-slate-700 dark:border-slate-700 dark:bg-[#070d1b] dark:text-slate-300">
+                      edge-us-east
+                    </span>
+                    <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-slate-700 dark:border-slate-700 dark:bg-[#070d1b] dark:text-slate-300">
+                      edge-eu-central
+                    </span>
+                    <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-slate-700 dark:border-slate-700 dark:bg-[#070d1b] dark:text-slate-300">
+                      edge-ap-south
+                    </span>
+                    <span class="rounded-md bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                      99.98% uptime
+                    </span>
+                  </div>
+                )}
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Developer API Split Section -->
+  <section class="border-t border-slate-200 bg-white py-20 dark:border-slate-800 dark:bg-[#060b16]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5" data-reveal="left">
+          <p data-i18n="api.eyebrow" class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+            Developer API
+          </p>
+          <h2 data-i18n="api.title" class="mt-2 font-display text-3xl font-bold text-slate-900 dark:text-white">
+            Single, Batch &amp; Bulk CSV in one REST API.
+          </h2>
+          <p data-i18n="api.subtitle" class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Authenticate with X-API-Key, validate addresses synchronously at signup, or submit bulk CSV files with signed webhooks.
+          </p>
+
+          <ul class="mt-6 space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+            <li class="flex items-center gap-2.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-brand-600 dark:bg-brand-400"></span>
+              <span><code class="font-mono text-xs text-slate-900 dark:text-white">/api/v1/verify/single</code> — Real-time form check</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-brand-600 dark:bg-brand-400"></span>
+              <span><code class="font-mono text-xs text-slate-900 dark:text-white">/api/v1/verify/batch</code> — Zapier, Make &amp; n8n arrays</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-brand-600 dark:bg-brand-400"></span>
+              <span><code class="font-mono text-xs text-slate-900 dark:text-white">/api/v1/verify/bulk</code> — Multipart CSV jobs</span>
+            </li>
+          </ul>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              href="/api"
+              data-i18n="api.cta1"
+              class="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-400"
+            >
+              Read API docs
+            </a>
+            <a
+              href={SITE.apiKeysUrl}
+              data-i18n="api.cta2"
+              class="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0c1426] dark:text-slate-200 dark:hover:bg-[#13203b]"
+            >
+              Manage API keys
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7" data-reveal="right">
+          <ApiCodeSwitcher client:visible />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Integrations Directory -->
+  <section class="border-t border-slate-200 bg-slate-50/70 py-20 dark:border-slate-800 dark:bg-[#081022]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end" data-reveal>
+        <div class="max-w-2xl">
+          <p data-i18n="int.eyebrow" class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+            Integrations
+          </p>
+          <h2 data-i18n="int.title" class="mt-2 font-display text-3xl font-bold text-slate-900 dark:text-white">
+            Native connectors for your CRM and ESP.
+          </h2>
+          <p data-i18n="int.subtitle" class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Import subscriber lists directly, verify via distributed IPv4 workers, and suppress invalid contacts automatically.
+          </p>
+        </div>
+        <a href="/integrations" data-i18n="int.link" class="text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300">
+          View all integrations →
+        </a>
+      </div>
+
+      <div class="mt-10">
+        <IntegrationsGrid />
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Preview -->
+  <section class="border-t border-slate-200 bg-white py-20 dark:border-slate-800 dark:bg-[#060b16]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
+        <p data-i18n="price.eyebrow" class="text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+          Pricing
+        </p>
+        <h2 data-i18n="price.title" class="mt-2 font-display text-3xl font-bold text-slate-900 dark:text-white">
+          Simple credit packs. All features included.
+        </h2>
+        <p data-i18n="price.subtitle" class="mt-3 text-sm text-slate-600 dark:text-slate-300">
+          Every plan includes the complete 6-stage pipeline, API access, native integrations, and referral bonus eligibility.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {
+          PRICING_PLANS.map((plan, idx) => (
+            <div
+              data-reveal
+              data-delay={String(idx * 60)}
+              class={`rounded-2xl p-7 flex flex-col justify-between ${
+                plan.popular
+                  ? 'border-2 border-brand-600 bg-white shadow-elevated dark:border-brand-400 dark:bg-[#0c1426] dark:shadow-elevated-dark'
+                  : 'corp-card'
+              }`}
+            >
+              <div>
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display text-lg font-semibold text-slate-900 dark:text-white">{plan.name}</h3>
+                  {plan.popular && (
+                    <span class="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700 dark:bg-brand-900/50 dark:text-brand-300">
+                      Most Popular
+                    </span>
+                  )}
+                </div>
+                <div class="mt-4 flex items-baseline gap-1.5">
+                  <span class="font-display text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    ${plan.usdPrice}
+                  </span>
+                  <span class="text-xs font-medium text-slate-500 dark:text-slate-400">/ {plan.creditsLabel}</span>
+                </div>
+                <p class="mt-3 text-sm text-slate-600 dark:text-slate-300">{plan.description}</p>
+                <ul class="mt-6 space-y-2.5 border-t border-slate-100 pt-5 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                  {plan.features.map((feat) => (
+                    <li class="flex items-start gap-2">
+                      <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600 dark:bg-brand-400" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <a
+                href={SITE.registerUrl}
+                class={`mt-8 inline-flex w-full items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
+                  plan.popular
+                    ? 'bg-brand-600 text-white hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-400'
+                    : 'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-[#060b16] dark:text-slate-200 dark:hover:bg-[#111c36]'
+                }`}
+              >
+                Choose {plan.name}
+              </a>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-8 text-center" data-reveal>
+        <a href="/pricing" data-i18n="price.link" class="text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300">
+          Estimate your credit volume &amp; read FAQs →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modern SaaS Gradient Bottom Callout -->
+  <section class="saas-dark-band relative overflow-hidden border-t border-slate-800 py-16 text-white">
+    <div class="saas-grid-pattern pointer-events-none absolute inset-0 opacity-35"></div>
+    <div class="relative mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center" data-reveal>
+      <div>
+        <h2 data-i18n="cta.title" class="font-display text-2xl font-bold sm:text-3xl">
+          Ready to clean your email lists with confidence?
+        </h2>
+        <p data-i18n="cta.subtitle" class="mt-2 text-sm text-slate-300">
+          Create a Syfer workspace in seconds and start verifying via web upload or REST API.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={SITE.registerUrl}
+          data-i18n="cta.btn1"
+          class="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-brand-50"
+        >
+          Create free account
+        </a>
+        <a
+          href={SITE.loginUrl}
+          data-i18n="cta.btn2"
+          class="rounded-xl border border-slate-700 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/10"
+        >
+          Sign in
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

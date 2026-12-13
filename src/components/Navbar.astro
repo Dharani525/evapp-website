@@ -1,0 +1,87 @@
+---
+import { NAV_LINKS, SITE } from '@/data/site';
+import MobileNav from '@/components/islands/MobileNav';
+import ThemeLangControls from '@/components/islands/ThemeLangControls';
+
+const currentPath = Astro.url.pathname;
+const navKeyMap: Record<string, string> = {
+  '/features': 'nav.features',
+  '/integrations': 'nav.integrations',
+  '/api': 'nav.api',
+  '/pricing': 'nav.pricing',
+  '/security': 'nav.security',
+};
+---
+
+<header class="sticky top-0 z-40 border-b border-slate-200/75 bg-white/75 backdrop-blur-md backdrop-saturate-150 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-slate-800/80 dark:bg-[#07111f]/75 dark:shadow-[0_1px_12px_rgba(0,0,0,0.35)]">
+  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <div class="flex items-center gap-6">
+      <a href="/" class="inline-flex items-center rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500/40">
+        <img
+          src="/logo.png"
+          alt="SYFER25"
+          width="116"
+          height="28"
+          class="h-6 w-auto object-contain sm:h-[26px] dark:hidden"
+        />
+        <img
+          src="/logo-white.png"
+          alt="SYFER25"
+          width="116"
+          height="28"
+          class="hidden h-6 w-auto object-contain sm:h-[26px] dark:block"
+        />
+      </a>
+
+      <nav class="hidden items-center gap-0.5 lg:flex">
+        {
+          NAV_LINKS.map((link) => {
+            const isActive = currentPath === link.href;
+            return (
+              <a
+                href={link.href}
+                data-i18n={navKeyMap[link.href]}
+                class={`rounded-md px-2.5 py-1 text-[13px] font-medium transition ${
+                  isActive
+                    ? 'bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })
+        }
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <ThemeLangControls client:load />
+
+      <div class="hidden items-center gap-1.5 md:flex">
+        <a
+          href={SITE.loginUrl}
+          data-i18n="nav.signin"
+          class="rounded-md px-2.5 py-1.5 text-[13px] font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+        >
+          Sign in
+        </a>
+        <a
+          href={SITE.registerUrl}
+          data-i18n="nav.start"
+          class="inline-flex items-center gap-1 rounded-md bg-brand-600 px-3.5 py-1.5 text-[13px] font-semibold text-white shadow-sm transition hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-400"
+        >
+          Start free
+        </a>
+      </div>
+
+      <MobileNav
+        client:load
+        links={NAV_LINKS}
+        currentPath={currentPath}
+        loginUrl={SITE.loginUrl}
+        registerUrl={SITE.registerUrl}
+      />
+    </div>
+  </div>
+</header>

@@ -33,11 +33,12 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.domain).toString();
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
-    <meta name="theme-color" content="#0b62a4" />
+    <meta name="theme-color" content="#040a12" />
+    <link rel="preload" as="image" href="/images/hero-bg.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <script is:inline>
@@ -52,15 +53,21 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.domain).toString();
       })();
     </script>
   </head>
-  <body class="bg-white text-slate-900 dark:bg-[#07111f] dark:text-slate-100 min-h-screen flex flex-col">
+  <body class="bg-white text-[#0A0D12] dark:bg-[#0B0E14] dark:text-slate-100 min-h-screen flex flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#05070C] focus:shadow-lg"
+    >
+      Skip to main content
+    </a>
     <div
       id="scroll-progress"
       aria-hidden="true"
-      class="fixed left-0 top-0 z-50 h-[2px] w-full origin-left scale-x-0 bg-brand-600 dark:bg-brand-400 transition-transform duration-75"
+      class="fixed left-0 top-0 z-50 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-[#0E7DB8] to-[#28B88D]"
     ></div>
 
     <Navbar />
-    <main class="flex-1">
+    <main id="main-content" class="flex-1">
       <slot />
     </main>
     <Footer />
@@ -80,17 +87,20 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.domain).toString();
           }
         } catch {}
 
-        // Scroll Progress Bar
+        // Scroll Progress Bar fallback (only when CSS scroll-driven animations are unsupported)
         const progressEl = document.getElementById('scroll-progress');
-        const updateProgress = () => {
-          if (!progressEl) return;
-          const doc = document.documentElement;
-          const max = doc.scrollHeight - doc.clientHeight;
-          const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-          progressEl.style.transform = `scaleX(${ratio})`;
-        };
-        window.addEventListener('scroll', updateProgress, { passive: true });
-        updateProgress();
+        const supportsScrollTimeline =
+          typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('animation-timeline', 'scroll()');
+        if (progressEl && !supportsScrollTimeline) {
+          const updateProgress = () => {
+            const doc = document.documentElement;
+            const max = doc.scrollHeight - doc.clientHeight;
+            const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            progressEl.style.transform = `scaleX(${ratio})`;
+          };
+          window.addEventListener('scroll', updateProgress, { passive: true });
+          updateProgress();
+        }
 
         // Scroll Reveal Observer
         const revealEls = document.querySelectorAll('[data-reveal]');
@@ -112,48 +122,6 @@ const canonicalUrl = new URL(Astro.url.pathname, SITE.domain).toString();
           revealEls.forEach((el) => io.observe(el));
         } else {
           revealEls.forEach((el) => el.classList.add('is-visible'));
-        }
-
-        // Scroll-Synced Pipeline Stage Highlighter
-        const stepCards = document.querySelectorAll('[data-pipeline-step]');
-        const consoleRows = document.querySelectorAll('[data-console-step]');
-        const consoleTrace = document.getElementById('pipeline-live-trace');
-        const consoleTitle = document.getElementById('pipeline-live-title');
-        if (stepCards.length && consoleRows.length && 'IntersectionObserver' in window) {
-          const setActiveStep = (idx) => {
-            stepCards.forEach((card, i) => {
-              card.classList.toggle('border-brand-600', i === idx);
-              card.classList.toggle('dark:border-brand-400', i === idx);
-              card.classList.toggle('bg-brand-50/40', i === idx);
-              card.classList.toggle('dark:bg-brand-950/60', i === idx);
-            });
-            consoleRows.forEach((row, i) => {
-              row.classList.toggle('bg-brand-600', i === idx);
-              row.classList.toggle('text-white', i === idx);
-              row.classList.toggle('border-brand-600', i === idx);
-              row.classList.toggle('border-slate-700', i !== idx);
-              row.classList.toggle('text-slate-400', i !== idx);
-            });
-            const activeCard = stepCards[idx];
-            if (activeCard && consoleTrace && consoleTitle) {
-              consoleTitle.textContent = activeCard.getAttribute('data-stage-title') || '';
-              consoleTrace.textContent = activeCard.getAttribute('data-stage-trace') || '';
-            }
-          };
-
-          const pio = new IntersectionObserver(
-            (entries) => {
-              for (const entry of entries) {
-                if (entry.isIntersecting) {
-                  const idx = Number(entry.target.getAttribute('data-pipeline-step') || '0');
-                  setActiveStep(idx);
-                }
-              }
-            },
-            { threshold: 0.55, rootMargin: '-18% 0px -30% 0px' }
-          );
-          stepCards.forEach((card) => pio.observe(card));
-          setActiveStep(0);
         }
       })();
     </script>

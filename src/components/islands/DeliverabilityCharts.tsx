@@ -200,7 +200,7 @@ export default function DeliverabilityCharts() {
               <span className="font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                 {tab === 'trend' ? dataset.headlineRate : dataset.headlineVol}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                 <ArrowUpRight className="h-3.5 w-3.5" />
                 {tab === 'trend' ? dataset.rateDelta : dataset.volDelta}
               </span>
@@ -209,7 +209,7 @@ export default function DeliverabilityCharts() {
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Mode Switcher */}
-            <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-800 dark:bg-[#070d1b]">
+            <div className="inline-flex rounded-xl border border-slate-300 bg-slate-50 p-1 dark:border-slate-700 dark:bg-[#070d1b]">
               <button
                 type="button"
                 onClick={() => {
@@ -243,7 +243,7 @@ export default function DeliverabilityCharts() {
             </div>
 
             {/* Range Switcher */}
-            <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-800 dark:bg-[#070d1b]">
+            <div className="inline-flex rounded-xl border border-slate-300 bg-slate-50 p-1 dark:border-slate-700 dark:bg-[#070d1b]">
               {(['7d', '30d', '90d'] as TimeRange[]).map((r) => (
                 <button
                   key={r}
@@ -288,7 +288,7 @@ export default function DeliverabilityCharts() {
                     {[0, 1, 2, 3].map((row) => (
                       <div
                         key={row}
-                        className="w-full border-b border-dashed border-slate-200/90 dark:border-slate-800"
+                        className="w-full border-b border-dashed border-slate-300/90 dark:border-slate-700"
                       />
                     ))}
                   </div>
@@ -353,7 +353,7 @@ export default function DeliverabilityCharts() {
                   {/* Floating Glass Tooltip Card */}
                   {spline.coords[focusedIdx] && (
                     <div
-                      className="pointer-events-none absolute top-2 z-10 -translate-x-1/2 rounded-xl border border-slate-200/90 bg-white/95 px-3 py-2 shadow-panel backdrop-blur-md transition-all duration-150 dark:border-slate-700 dark:bg-[#091120]/95"
+                      className="pointer-events-none absolute top-2 z-10 -translate-x-1/2 rounded-xl border border-slate-300/90 bg-white/95 px-3 py-2 shadow-panel backdrop-blur-md transition-all duration-150 dark:border-slate-600 dark:bg-[#091120]/95"
                       style={{
                         left: `${Math.min(84, Math.max(16, spline.coords[focusedIdx].xPct))}%`,
                       }}
@@ -412,13 +412,13 @@ export default function DeliverabilityCharts() {
                 </div>
               </div>
 
-              <div className="relative flex h-56 items-end gap-2.5 border-b border-slate-200 pb-1 pt-4 dark:border-slate-800 sm:gap-4">
+              <div className="relative flex h-56 items-end gap-2.5 border-b border-slate-300 pb-1 pt-4 dark:border-slate-700 sm:gap-4">
                 {/* Subtle Dashed Gridlines */}
                 <div className="pointer-events-none absolute inset-x-0 bottom-1 top-4 flex flex-col justify-between">
                   {[0, 1, 2, 3].map((r) => (
                     <div
                       key={r}
-                      className="w-full border-t border-dashed border-slate-200/80 dark:border-slate-800/80"
+                      className="w-full border-t border-dashed border-slate-300/80 dark:border-slate-700/80"
                     />
                   ))}
                 </div>
@@ -556,7 +556,7 @@ export default function DeliverabilityCharts() {
                 className={`w-full rounded-xl border p-2.5 text-left transition ${
                   isSelected
                     ? 'border-brand-300 bg-brand-50/50 dark:border-brand-500/50 dark:bg-brand-950/30'
-                    : 'border-slate-200/80 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-[#111c36]'
+                    : 'border-slate-300/80 hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-[#111c36]'
                 }`}
               >
                 <div className="flex items-center justify-between text-xs">

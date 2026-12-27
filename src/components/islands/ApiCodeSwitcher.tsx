@@ -103,7 +103,7 @@ export default function ApiCodeSwitcher() {
 
   return (
     <div className="corp-code-panel overflow-hidden rounded-xl">
-      <div className="flex flex-col gap-3 border-b border-slate-700/80 bg-[#081322] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+      <div className="flex flex-col gap-3 border-b border-slate-600/80 bg-[#081322] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <div className="inline-flex rounded-lg bg-slate-900/90 p-1">
           {([
             ['single', 'Single Lookup'],
@@ -150,7 +150,7 @@ export default function ApiCodeSwitcher() {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 rounded-md border border-slate-700 px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-md border border-slate-600 px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white"
           >
             {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
             {copied ? 'Copied' : 'Copy'}

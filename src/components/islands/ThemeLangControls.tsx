@@ -77,15 +77,15 @@ export default function ThemeLangControls() {
           onClick={() => setLangOpen((prev) => !prev)}
           aria-expanded={langOpen}
           aria-label="Change language"
-          className="inline-flex h-8 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0d1b2e] dark:text-slate-200 dark:hover:bg-[#13253e]"
+          className="inline-flex h-8 items-center gap-1 rounded-md border border-white/15 bg-white/[0.05] px-2.5 text-[11px] font-semibold text-slate-200 transition hover:bg-white/[0.10] hover:text-white"
         >
-          <Globe className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" />
+          <Globe className="h-3.5 w-3.5 text-brand-400" />
           <span>{currentLang.native}</span>
           <ChevronDown className="h-3 w-3 text-slate-400" />
         </button>
 
         {langOpen && (
-          <div className="absolute right-0 z-50 mt-2 w-40 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl dark:border-slate-700 dark:bg-[#0d1b2e]">
+          <div className="absolute right-0 z-50 mt-2 w-40 rounded-xl border border-white/12 bg-[#0D1017] p-1.5 shadow-xl">
             {LANGUAGES.map((item) => (
               <button
                 key={item.code}
@@ -93,14 +93,14 @@ export default function ThemeLangControls() {
                 onClick={() => selectLanguage(item.code)}
                 className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium transition ${
                   lang === item.code
-                    ? 'bg-brand-50 text-brand-700 dark:bg-brand-900/50 dark:text-brand-300'
-                    : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-[#152842]'
+                    ? 'bg-brand-500/20 text-brand-300'
+                    : 'text-slate-200 hover:bg-white/[0.07]'
                 }`}
               >
                 <span>{item.label}</span>
                 <span className="flex items-center gap-1 font-mono text-[10px] text-slate-400">
                   {item.native}
-                  {lang === item.code && <Check className="h-3 w-3 text-brand-600 dark:text-brand-400" />}
+                  {lang === item.code && <Check className="h-3 w-3 text-brand-400" />}
                 </span>
               </button>
             ))}
@@ -114,9 +114,9 @@ export default function ThemeLangControls() {
         onClick={toggleTheme}
         aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
         title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-        className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0d1b2e] dark:text-amber-300 dark:hover:bg-[#13253e]"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/15 bg-white/[0.05] text-slate-200 transition hover:bg-white/[0.10] hover:text-white"
       >
-        {theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5 text-brand-700" />}
+        {theme === 'dark' ? <Sun className="h-3.5 w-3.5 text-amber-300" /> : <Moon className="h-3.5 w-3.5 text-slate-200" />}
       </button>
     </div>
   );

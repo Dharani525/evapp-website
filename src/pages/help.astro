@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HelpDocsSearch from '@/components/islands/HelpDocsSearch';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title={`Help Center & Documentation — ${SITE.name}`}
+  description="Browse SYFER25 Help Center categories and step-by-step guides for workspace setup, verification results, bulk CSV lists, REST APIs, integrations, and pay-as-you-go billing."
+>
+  <section class="flagship-hero relative overflow-hidden border-b border-white/[0.13] text-white">
+    <div class="flagship-grid pointer-events-none absolute inset-0"></div>
+    <div class="relative mx-auto max-w-6xl px-4 pt-12 pb-14 sm:px-6" data-reveal>
+      <p data-i18n="help.eyebrow" class="text-xs font-semibold uppercase tracking-wider text-brand-300">
+        Help Center
+      </p>
+      <h1 data-i18n="help.title" class="mt-2 max-w-3xl text-4xl font-extrabold text-white sm:text-5xl">
+        Documentation, guides &amp; verification reference.
+      </h1>
+      <p data-i18n="help.subtitle" class="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
+        Browse categories or search guides for {SITE.name} ({SITE.engineName})—covering workspace setup, result codes, bulk CSV verification, REST APIs, integrations, and pay-as-you-go credits.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <HelpDocsSearch client:load portalUrl={SITE.portalUrl} />
+  </section>
+</BaseLayout>

@@ -18,5 +18,6 @@ export const NAV_LINKS = [
   { label: 'Integrations', href: '/integrations' },
   { label: 'API', href: '/api' },
   { label: 'Pricing', href: '/pricing' },
+  { label: 'Help Docs', href: '/help' },
   { label: 'Security', href: '/security' },
 ];

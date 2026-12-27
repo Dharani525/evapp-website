@@ -19,6 +19,7 @@ const KEY_MAP: Record<string, string> = {
   '/integrations': 'nav.integrations',
   '/api': 'nav.api',
   '/pricing': 'nav.pricing',
+  '/help': 'nav.help',
   '/security': 'nav.security',
 };
 
@@ -60,13 +61,13 @@ export default function MobileNav({
         aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0d1b2e] dark:text-slate-200 dark:hover:bg-[#13253e]"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-white/15 bg-white/[0.05] text-slate-200 transition hover:bg-white/[0.10] hover:text-white"
       >
         {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
       </button>
 
       {open && (
-        <div className="fixed inset-x-4 top-16 z-50 rounded-xl border border-slate-200 bg-white p-4 shadow-xl dark:border-slate-700 dark:bg-[#0d1b2e]">
+        <div className="fixed inset-x-4 top-16 z-50 rounded-xl border border-white/12 bg-[#0D1017] p-4 shadow-xl">
           <nav className="flex flex-col space-y-1">
             {links.map((link) => {
               const active = currentPath === link.href;
@@ -78,8 +79,8 @@ export default function MobileNav({
                   onClick={() => setOpen(false)}
                   className={`rounded-lg px-3.5 py-2.5 text-sm font-medium transition ${
                     active
-                      ? 'bg-brand-50 text-brand-700 dark:bg-brand-900/50 dark:text-brand-300'
-                      : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-[#152842]'
+                      ? 'bg-white/[0.12] text-white'
+                      : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
                   }`}
                 >
                   {label}
@@ -88,16 +89,16 @@ export default function MobileNav({
             })}
           </nav>
 
-          <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-slate-100 pt-4 dark:border-slate-800">
+          <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-white/[0.16] pt-4">
             <a
               href={loginUrl}
-              className="inline-flex items-center justify-center rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-[#152842]"
+              className="inline-flex items-center justify-center rounded-lg border border-white/15 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.06]"
             >
               {dict['nav.signin']}
             </a>
             <a
               href={registerUrl}
-              className="inline-flex items-center justify-center rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"
+              className="inline-flex items-center justify-center rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-[#05070C] transition hover:bg-slate-200"
             >
               {dict['nav.start']}
             </a>

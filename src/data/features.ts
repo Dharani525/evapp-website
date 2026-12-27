@@ -9,50 +9,50 @@ export interface PipelineStage {
 export const PIPELINE_STAGES: PipelineStage[] = [
   {
     step: '01',
-    title: 'RFC Syntax, Punycode & Typo Intelligence',
-    summary: 'Instant structural validation and common domain typo suggestions.',
+    title: 'Syntax, Domain & Typo Checks',
+    summary: 'Catch formatting errors, clean duplicates, and spot domain typos before deeper checks run.',
     detail:
-      'Normalizes internationalized domains (IDNA/Punycode), enforces strict RFC 5322 grammar, deduplicates bulk uploads automatically, and flags common domain typos like gmial.com.',
+      'We validate strict RFC 5322 syntax, handle international domains (IDNA/Punycode), remove duplicate rows from bulk uploads for free, and catch common typos like gmial.com right away.',
     trace: `$ syfer-stage 01 --syntax
 > parse: "alex@acme-corp.com"
 > rfc5322: PASS | idna: PASS | dedup: OK`,
   },
   {
     step: '02',
-    title: 'Disposable, Burner & Alias Farming Shield',
-    summary: 'Immediate Invalid (0) filtering before wasting DNS or SMTP cycles.',
+    title: 'Disposable & Alias Farming Shield',
+    summary: 'Block throwaway inboxes and fake signup aliases immediately—scoring them Invalid (0) up front.',
     detail:
-      'Matches curated disposable domain datasets, burner MX/PTR signatures, dummy SPF traps, gibberish free-provider +tags, and excessive dot-trick or canonical alias farming.',
+      'We filter out known disposable domains, burner MX/PTR servers, dummy SPF traps, gibberish +tags, and Gmail dot-trick abuse—while letting legitimate addresses like +billing through.',
     trace: `$ syfer-stage 02 --shield
 > blocklist_match: false | dummy_spf: false
 > alias_pattern: clean | verdict: CONTINUE`,
   },
   {
     step: '03',
-    title: 'DNS, MX & PTR Resolution',
-    summary: 'Authoritative mail exchanger discovery with zero false-negative penalties.',
+    title: 'DNS, MX & PTR Lookups',
+    summary: 'Confirm the domain can actually receive mail without unfairly penalizing valid senders.',
     detail:
-      'Resolves MX records with RFC-compliant A-record fallback. Legitimate domains without SPF or PTR records are never unfairly penalized—only confirmed burner signals are flagged.',
+      'We resolve authoritative MX records with RFC-compliant A-record fallback. Unlike rigid checkers, we never mark legitimate domains invalid just for missing optional SPF or PTR records.',
     trace: `$ syfer-stage 03 --dns
 > MX[10]: mail.acme-corp.com (93.184.x.x)
 > ipv4_resolved: true | ptr_burner_hit: false`,
   },
   {
     step: '04',
-    title: 'Distributed Edge Queue Dispatch',
-    summary: 'Redis-backed task batching across a multi-node edge worker fleet.',
+    title: 'Distributed Edge Dispatch',
+    summary: 'Split large lists and API spikes across our distributed worker fleet for fast turnaround.',
     detail:
-      'Large CSV lists and API bursts are split into balanced batches and dispatched to distributed edge workers over authenticated HTTPS polling.',
+      'We batch your CSV uploads and high-volume API traffic through Redis-backed queues and route them over authenticated HTTPS to dedicated edge nodes.',
     trace: `$ syfer-stage 04 --dispatch
 > queue: redis://task_pool | batch_size: 100
 > assigned_node: edge-worker-04 (HTTPS poll)`,
   },
   {
     step: '05',
-    title: 'Strict IPv4 (tcp4) SMTP Handshake',
-    summary: 'Real HELO/EHLO, MAIL FROM, and RCPT TO verification over clean IPv4.',
+    title: 'Clean IPv4 SMTP Handshakes',
+    summary: 'Talk directly to the recipient mail server over clean IPv4—never noisy IPv6 pools.',
     detail:
-      'Every edge worker dials target mail servers strictly over IPv4 (tcp4) to avoid IPv6 RBL/Spamhaus noise and keep sender reputation signals consistent.',
+      'Every edge worker runs real HELO/EHLO, MAIL FROM, and RCPT TO checks strictly over IPv4 (tcp4), avoiding IPv6 blocklist noise and giving you consistent, trustworthy results.',
     trace: `$ syfer-stage 05 --smtp tcp4:25
 > HELO mail.syfer25.com -> 250 OK
 > RCPT TO:<alex@acme-corp.com> -> 250 2.1.5 OK`,
@@ -60,9 +60,9 @@ export const PIPELINE_STAGES: PipelineStage[] = [
   {
     step: '06',
     title: 'Anti-Greylisting & Honest Scoring',
-    summary: 'Dynamic retries and transparent Valid (100), Risky (50), or Invalid (0) output.',
+    summary: 'Retry temporary deferrals automatically and return a clear Valid (100), Risky (50), or Invalid (0) verdict.',
     detail:
-      'Automatically retries temporary greylist deferrals. Catch-all domains stay honestly labeled Risky (50) unless two-way directory checks (such as M365 Entra ID) prove deliverable or non-existent.',
+      'When a mail server greylists a check, we wait and retry automatically. Catch-all domains stay honestly labeled Risky (50) unless authoritative directory checks (such as M365 Entra ID) prove the mailbox exists or not.',
     trace: `$ syfer-stage 06 --finalize
 > greylist_retry: 0 | catch_all: false
 > reachability: "valid" | score: 100`,
@@ -81,43 +81,43 @@ export const CAPABILITIES: CapabilityCard[] = [
     id: 'bulk-csv',
     title: 'Bulk CSV Cleaning & Free Deduplication',
     description:
-      'Drag-and-drop CSV lists, deduplicate repeated rows automatically, monitor live job progress, cancel running jobs cleanly, and export segmented Valid/Risky/Invalid results.',
-    badge: 'Bulk Engine',
+      'Drop in your CSV, and we strip out duplicates before you spend a single credit. Track progress live, cancel anytime, and export clean Valid, Risky, and Invalid segments.',
+    badge: 'Bulk Cleaning',
   },
   {
     id: 'realtime-api',
-    title: 'Real-Time Single & Batch REST APIs',
+    title: 'Real-Time Single & Batch REST API',
     description:
-      'Stop bad signups at the form boundary with /api/v1/verify/single or submit /api/v1/verify/batch payloads authenticated via X-API-Key.',
-    badge: 'Developer First',
+      'Stop fake signups right at your form with /api/v1/verify/single, or check whole batches through /api/v1/verify/batch using simple X-API-Key auth.',
+    badge: 'Developer Ready',
   },
   {
     id: 'disposable-defense',
-    title: 'Throwaway & Alias Farming Defense',
+    title: 'Throwaway & Alias Abuse Shield',
     description:
-      'Stops burner mailboxes, temporary inbox hosts, gibberish subaddress tags, and multi-variant Gmail dot-trick signups without blocking valid +billing tags.',
-    badge: 'Fraud Shield',
+      'Keep burner inboxes, temporary domains, gibberish subaddress tags, and Gmail dot-trick signups out of your CRM—without blocking valid +billing addresses.',
+    badge: 'Signup Defense',
   },
   {
     id: 'catch-all-honesty',
-    title: 'Zero-Speculation Catch-All Honesty',
+    title: 'Honest Catch-All Scoring',
     description:
-      'No guessed percentages from name heuristics. Catch-all domains remain transparently labeled Risky (50) unless verified by authoritative directory signals.',
-    badge: 'Accuracy First',
+      'We never guess deliverability from a contact’s name. Unverifiable catch-all domains stay clearly marked Risky (50) unless direct directory signals prove otherwise.',
+    badge: 'Zero Guesswork',
   },
   {
     id: 'ipv4-fleet',
     title: 'IPv4-Only Distributed Edge Fleet',
     description:
-      'Dedicated edge nodes execute SMTP handshakes over tcp4 with pooled concurrency and partitioned monthly result caching for rapid repeat lookups.',
+      'Our dedicated edge nodes run every SMTP check over clean IPv4 (tcp4) with pooled concurrency and monthly result caching for fast repeat lookups.',
     badge: 'Infrastructure',
   },
   {
     id: 'global-workspaces',
-    title: 'Multi-Tenant Teams & Global Formatting',
+    title: 'Team Workspaces & Global Reporting',
     description:
-      'Invite team members, enforce 6-character alphanumeric 2FA OTPs, view reports in 418+ IANA timezones, and display billing across 160+ ISO 4217 currencies.',
-    badge: 'Enterprise Ready',
+      'Invite teammates, protect logins with 6-character alphanumeric 2FA, view reports across 418+ IANA timezones, and display billing in 160+ ISO 4217 currencies.',
+    badge: 'Built for Teams',
   },
 ];
 
@@ -134,21 +134,21 @@ export const SCORE_TIERS: ScoreTier[] = [
     label: 'Valid',
     score: '100',
     tone: 'teal',
-    meaning: 'Confirmed deliverable via authoritative SMTP or directory verification.',
-    guidance: 'Safe to send. Ideal for onboarding, transactional emails, and primary campaigns.',
+    meaning: 'Confirmed active through live SMTP or authoritative directory verification.',
+    guidance: 'Ready to send. Use confidently for onboarding, transactional emails, and core campaigns.',
   },
   {
     label: 'Risky',
     score: '50',
     tone: 'amber',
-    meaning: 'Accept-all (catch-all) or role-based domain where mailbox existence cannot be guaranteed.',
-    guidance: 'Segment separately or send cautiously—Syfer never fabricates fake confidence scores.',
+    meaning: 'Accept-all (catch-all) or role-based inbox where no verifier can guarantee the mailbox exists.',
+    guidance: 'Segment separately and send carefully. We never invent fake confidence scores just to look good.',
   },
   {
     label: 'Invalid',
     score: '0',
     tone: 'rose',
-    meaning: 'Confirmed non-existent mailbox, syntax failure, dead MX, disposable domain, or burner alias.',
-    guidance: 'Suppress immediately to protect domain reputation and eliminate hard bounces.',
+    meaning: 'Dead mailbox, syntax mistake, missing MX record, throwaway domain, or burner alias.',
+    guidance: 'Remove right away to protect your sender reputation and stop hard bounces.',
   },
 ];

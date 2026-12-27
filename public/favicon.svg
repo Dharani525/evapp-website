@@ -1,6 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#0F172A"/>
-  <path d="M18 24.5C18 21.4624 20.4624 19 23.5 19H40.5C43.5376 19 46 21.4624 46 24.5V39.5C46 42.5376 43.5376 45 40.5 45H23.5C20.4624 45 18 42.5376 18 39.5V24.5Z" stroke="#818CF8" stroke-width="2.5"/>
-  <path d="M19.5 22L32 32.5L44.5 22" stroke="#E0E7FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="46" cy="19" r="6" fill="#10B981" stroke="#0F172A" stroke-width="2"/>
+  <defs>
+    <linearGradient id="syfer-fav-grad" x1="12" y1="54" x2="52" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E7DB8" />
+      <stop offset="55%" stop-color="#14A69A" />
+      <stop offset="100%" stop-color="#28B88D" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#040A12"/>
+  <path d="M32 10L14 18V31.5C14 43.2 21.6 52.8 32 56C42.4 52.8 50 43.2 50 31.5V28.5M50 22.5V18L32 10Z" stroke="url(#syfer-fav-grad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M37 34.5V27.8C37 25 34.8 22.8 32 22.8C28.2 22.8 25.4 25.8 25.4 29.8C25.4 34.1 28.4 37.4 32.6 37.4C34.8 37.4 36.7 36.4 38 34.8" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M28.5 36.4L34 41.2L45.5 29.5" stroke="#28B88D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

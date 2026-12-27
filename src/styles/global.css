@@ -2,82 +2,154 @@
 @tailwind components;
 @tailwind utilities;
 
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 @layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
   html {
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
-    @apply bg-white text-slate-900 dark:bg-[#060b16] dark:text-slate-100 font-sans selection:bg-brand-100 selection:text-brand-900 dark:selection:bg-brand-800 dark:selection:text-white overflow-x-hidden transition-colors duration-200;
+    @apply bg-white text-[#071829] dark:bg-[#050C15] dark:text-slate-100 font-sans selection:bg-brand-600 selection:text-white overflow-x-hidden transition-colors duration-200;
+    line-height: 1.6;
+    caret-color: #129992;
   }
 
   h1, h2, h3, h4 {
-    font-family: 'Manrope', 'Inter', ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: -0.025em;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+    scroll-margin-top: 5rem;
+  }
+
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
+    text-underline-offset: 0.22em;
+  }
+
+  p {
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid #28b89a;
+    outline-offset: 2px;
   }
 }
 
-/* Modern SaaS Surface Primitives */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native CSS Scroll-Driven Progress Bar (with JS fallback in BaseLayout) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes grow-scroll-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    #scroll-progress {
+      transform-origin: 0 50%;
+      animation: grow-scroll-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Clean Structural Surfaces — crisp hairline borders, zero haze */
 .corp-card {
   background: #ffffff;
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 24px -12px rgba(37, 99, 235, 0.09);
-  transition: border-color 0.22s ease, box-shadow 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+  border: 1px solid #cbd5e1;
+  transition: border-color 180ms ease, background-color 180ms ease;
 }
 
 .dark .corp-card {
-  background: #0c1426;
-  border: 1px solid rgba(51, 65, 85, 0.55);
-  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.45);
+  background: #0f1724;
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.corp-card:hover {
-  border-color: #93c5fd;
-  box-shadow: 0 14px 32px -12px rgba(37, 99, 235, 0.16);
-  transform: translateY(-2px);
-}
-
-.dark .corp-card:hover {
-  border-color: rgba(96, 165, 250, 0.55);
-  box-shadow: 0 14px 34px -12px rgba(37, 99, 235, 0.28);
-}
-
+/* Clean Architectural Hero Surface */
 .corp-hero-surface {
-  background:
-    radial-gradient(ellipse 68% 54% at 76% 8%, rgba(37, 99, 235, 0.12), transparent 68%),
-    radial-gradient(ellipse 46% 42% at 14% 22%, rgba(56, 189, 248, 0.10), transparent 64%),
-    linear-gradient(180deg, #f4f8ff 0%, #ffffff 100%);
+  background-color: #ffffff;
 }
 
 .dark .corp-hero-surface {
-  background:
-    radial-gradient(ellipse 68% 54% at 76% 8%, rgba(37, 99, 235, 0.28), transparent 68%),
-    radial-gradient(ellipse 46% 42% at 14% 22%, rgba(14, 165, 233, 0.12), transparent 64%),
-    linear-gradient(180deg, #081022 0%, #060b16 100%);
+  background-color: #0b111c;
 }
 
+/* Crisp Flagship Hero Surface with hero-bg.jpg and single clean contrast scrim */
+.flagship-hero {
+  background-color: #050c15;
+}
+
+.flagship-grid {
+  background-image:
+    linear-gradient(180deg, rgba(5, 12, 21, 0.62) 0%, rgba(5, 12, 21, 0.56) 50%, rgba(5, 12, 21, 0.90) 100%),
+    url('/images/hero-bg.jpg');
+  background-position: center center, center center;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
+}
+
+.bezel-frame {
+  background: rgba(255, 255, 255, 0.18);
+  padding: 1px;
+}
+
+.hero-console-glow {
+  box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.65);
+}
+
+/* Crisp solid dark engineering band (Pipeline + API) — maximum code & text clarity */
 .saas-dark-band {
-  background:
-    radial-gradient(ellipse 65% 50% at 20% 0%, rgba(37, 99, 235, 0.22), transparent 65%),
-    radial-gradient(ellipse 50% 45% at 85% 100%, rgba(14, 165, 233, 0.14), transparent 65%),
-    #070d1b;
+  background-color: #060d17;
 }
 
 .saas-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(100, 116, 139, 0.10) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(100, 116, 139, 0.10) 1px, transparent 1px);
-  background-size: 36px 36px;
+  display: none;
 }
 
-.dark .saas-grid-pattern,
-.saas-dark-band .saas-grid-pattern {
-  background-image:
-    linear-gradient(to right, rgba(96, 165, 250, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(96, 165, 250, 0.07) 1px, transparent 1px);
-  background-size: 36px 36px;
+/* Crisp solid alternating content band — no fuzzy radial mist */
+.syfer-ambient-band {
+  background-color: #f8fafc;
+}
+
+.dark .syfer-ambient-band {
+  background-color: #0b111c;
 }
 
 @keyframes saasMarquee {
@@ -92,11 +164,17 @@
 .saas-marquee-track {
   display: flex;
   width: max-content;
-  animation: saasMarquee 30s linear infinite;
 }
 
-.saas-marquee-wrap:hover .saas-marquee-track {
-  animation-play-state: paused;
+@media (prefers-reduced-motion: no-preference) {
+  .saas-marquee-track {
+    animation: saasMarquee 36s linear infinite;
+  }
+
+  .saas-marquee-wrap:hover .saas-marquee-track,
+  .saas-marquee-wrap[data-paused='true'] .saas-marquee-track {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes carouselProgress {
@@ -110,7 +188,12 @@
 
 .carousel-progress-bar {
   transform-origin: left center;
-  animation: carouselProgress 5.5s linear forwards;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel-progress-bar {
+    animation: carouselProgress 5.5s linear forwards;
+  }
 }
 
 @keyframes flowPulse {
@@ -124,50 +207,16 @@
 
 .saas-flow-line {
   stroke-dasharray: 6 6;
-  animation: flowPulse 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .saas-flow-line {
+    animation: flowPulse 1.6s linear infinite;
+  }
 }
 
 .corp-code-panel {
-  background: #070e1d;
-  border: 1px solid rgba(51, 65, 85, 0.7);
-  box-shadow: 0 18px 42px -14px rgba(2, 6, 23, 0.55);
-}
-
-/* Understated Executive Scroll Reveals */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-[data-reveal='left'] {
-  transform: translateX(-18px);
-}
-
-[data-reveal='right'] {
-  transform: translateX(18px);
-}
-
-[data-reveal].is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-  .saas-marquee-track,
-  .carousel-progress-bar,
-  .saas-flow-line {
-    animation: none !important;
-  }
+  background: #0f141c;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 18px 40px -20px rgba(10, 13, 18, 0.45);
 }

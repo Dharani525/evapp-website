@@ -1,0 +1,143 @@
+---
+import { SCORE_TIERS } from '@/data/features';
+---
+
+<div class="space-y-6">
+  <!-- Classic 3-Column Scoring Standard -->
+  <div class="grid gap-5 md:grid-cols-3">
+    {
+      SCORE_TIERS.map((tier) => {
+        const isValid = tier.tone === 'teal';
+        const isRisky = tier.tone === 'amber';
+
+        const topBar = isValid
+          ? 'border-t-brand-500'
+          : isRisky
+            ? 'border-t-amber-500'
+            : 'border-t-rose-500';
+
+        const iconBox = isValid
+          ? 'bg-brand-50 text-brand-700 border-brand-200 dark:bg-brand-950/60 dark:text-brand-300 dark:border-brand-800/70'
+          : isRisky
+            ? 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60'
+            : 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/60';
+
+        const scoreColor = isValid
+          ? 'text-brand-700 dark:text-brand-400'
+          : isRisky
+            ? 'text-amber-700 dark:text-amber-400'
+            : 'text-rose-700 dark:text-rose-400';
+
+        const signalText = isValid
+          ? 'deliverable_mailbox'
+          : isRisky
+            ? 'catch_all_domain'
+            : 'disposable_domain';
+
+        return (
+          <div class={`corp-card flex flex-col justify-between rounded-2xl border-t-2 ${topBar} p-6`}>
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${iconBox}`}>
+                    {isValid ? (
+                      <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="m8.5 12.2 2.3 2.3 4.7-4.8" />
+                      </svg>
+                    ) : isRisky ? (
+                      <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m12 3 9 16H3L12 3Z" />
+                        <path d="M12 9v4" />
+                        <path d="M12 16h.01" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="m9 9 6 6m0-6-6 6" />
+                      </svg>
+                    )}
+                  </span>
+                  <div>
+                    <h3 class="font-display text-base font-bold text-[#071829] dark:text-white">{tier.label}</h3>
+                    <code class="font-mono text-[11px] text-slate-500 dark:text-slate-400">{signalText}</code>
+                  </div>
+                </div>
+
+                <div class="text-right">
+                  <span class={`font-display text-3xl font-extrabold tabular-nums leading-none ${scoreColor}`}>
+                    {tier.score}
+                  </span>
+                  <span class="block font-mono text-[10px] text-slate-400">/ 100</span>
+                </div>
+              </div>
+
+              <p class="mt-5 text-sm font-medium leading-relaxed text-[#071829] dark:text-slate-100">
+                {tier.meaning}
+              </p>
+            </div>
+
+            <p class="mt-4 border-t border-slate-300/80 pt-3.5 text-xs leading-relaxed text-slate-600 dark:border-white/[0.16] dark:text-slate-400">
+              {tier.guidance}
+            </p>
+          </div>
+        );
+      })
+    }
+  </div>
+
+  <!-- Classic Balanced Side-by-Side Comparison Strip -->
+  <div class="overflow-hidden rounded-2xl border border-slate-300 bg-white dark:border-white/[0.16] dark:bg-[#0D1520]">
+    <div class="grid divide-y divide-slate-300 dark:divide-white/[0.16] md:grid-cols-2 md:divide-x md:divide-y-0">
+      <!-- Left: Typical Guesswork Verifiers -->
+      <div class="p-6">
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 dark:text-rose-400">
+            <svg viewBox="0 0 20 20" class="h-4 w-4 fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="10" cy="10" r="8" />
+              <path d="m7.5 7.5 5 5m0-5-5 5" />
+            </svg>
+            Typical Guesswork Verifiers
+          </span>
+          <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Heuristic estimate</span>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 font-mono text-xs dark:border-white/[0.16] dark:bg-[#07101A]">
+          <span class="text-slate-700 dark:text-slate-200">sales@enterprise-hub.com</span>
+          <span class="rounded-md bg-amber-100 px-2 py-0.5 font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+            ~92% Deliverable?
+          </span>
+        </div>
+
+        <p class="mt-3.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+          Inflates unverifiable catch-all domains into a confident-looking percentage—leading you to send anyway and absorb hidden hard bounces.
+        </p>
+      </div>
+
+      <!-- Right: SYFER25 Honest Standard -->
+      <div class="bg-brand-50/45 p-6 dark:bg-brand-950/25">
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-800 dark:text-brand-300">
+            <svg viewBox="0 0 20 20" class="h-4 w-4 fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="10" cy="10" r="8" />
+              <path d="m6.8 10.2 2.2 2.2 4.3-4.5" />
+            </svg>
+            SYFER25 Honest Standard
+          </span>
+          <span class="font-mono text-[11px] text-brand-700 dark:text-brand-400">IPv4 tcp4:25 signal</span>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand-200 bg-white px-4 py-3 font-mono text-xs dark:border-brand-800/60 dark:bg-[#07101A]">
+          <span class="text-[#071829] dark:text-slate-100">sales@enterprise-hub.com</span>
+          <span class="rounded-md border border-amber-300/80 bg-amber-50 px-2 py-0.5 font-semibold text-amber-800 dark:border-amber-700/60 dark:bg-amber-950/50 dark:text-amber-300">
+            Risky · 50 (catch_all)
+          </span>
+        </div>
+
+        <p class="mt-3.5 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+          Labels accept-all servers clearly as <strong class="font-semibold text-[#071829] dark:text-white">Risky (50)</strong> with the exact server reason, so you segment carefully and keep your domain reputation protected.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

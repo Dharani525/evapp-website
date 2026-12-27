@@ -29,29 +29,27 @@ export function verifySyferWebhook(rawBody, signatureHeader, webhookSecret) {
 
 <BaseLayout
   title={`Developer REST API — ${SITE.name}`}
-  description="Integrate real-time single, batch JSON, and bulk CSV email verification into any stack using X-API-Key."
+  description="Add real-time single, batch JSON, and bulk CSV email verification to any app using SYFER25’s REST API and X-API-Key auth."
 >
-  <section class="corp-hero-surface border-b border-slate-200 dark:border-slate-800">
-    <div class="mx-auto max-w-6xl px-4 pt-9 pb-12 sm:px-6" data-reveal>
-      <p data-i18n="api.eyebrow" class="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-400">
-        REST API Reference
-      </p>
-      <h1 class="mt-2 max-w-3xl text-4xl font-bold text-slate-900 dark:text-white sm:text-5xl">
-        Built for backend engineers and signup pipelines.
+  <section class="flagship-hero relative overflow-hidden border-b border-white/[0.13] text-white">
+    <div class="flagship-grid pointer-events-none absolute inset-0"></div>
+    <div class="relative mx-auto max-w-6xl px-4 pt-12 pb-14 sm:px-6">
+      <h1 class="max-w-3xl text-4xl font-extrabold text-white sm:text-5xl">
+        Fast, predictable email verification for your backend.
       </h1>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-        Base URL: <code class="rounded border border-slate-200 bg-white px-2 py-0.5 font-mono text-xs text-slate-900 dark:border-slate-700 dark:bg-[#0d1b2e] dark:text-slate-100">{SITE.apiBaseUrl}</code>. Authenticate requests with the <code class="rounded border border-slate-200 bg-white px-2 py-0.5 font-mono text-xs text-brand-700 dark:border-slate-700 dark:bg-[#0d1b2e] dark:text-brand-300">X-API-Key</code> header generated in your workspace.
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
+        Point your requests to <code class="rounded border border-white/15 bg-white/[0.06] px-2 py-0.5 font-mono text-xs text-white">{SITE.apiBaseUrl}</code> and authenticate with your workspace <code class="rounded border border-white/15 bg-white/[0.06] px-2 py-0.5 font-mono text-xs text-brand-300">X-API-Key</code> header. Block bad signups in milliseconds or process massive CSV uploads asynchronously.
       </p>
       <div class="mt-6 flex flex-wrap gap-3">
         <a
           href={SITE.apiKeysUrl}
-          class="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-400"
+          class="cursor-pointer rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-[#05070C] transition hover:bg-slate-200"
         >
           Generate API Key →
         </a>
         <a
           href="/integrations"
-          class="rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-[#0d1b2e] dark:text-slate-200 dark:hover:bg-[#13253e]"
+          class="cursor-pointer rounded-xl border border-white/15 bg-white/[0.05] px-5 py-2.5 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/[0.10]"
         >
           View CRM &amp; Webhook Docs
         </a>
@@ -68,21 +66,21 @@ export function verifySyferWebhook(rawBody, signatureHeader, webhookSecret) {
       <div class="corp-card rounded-xl p-6" data-reveal="left">
         <h2 class="text-base font-semibold text-slate-900 dark:text-white">Core Endpoints</h2>
         <div class="mt-4 space-y-3 text-xs">
-          <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-[#07111f]">
+          <div class="rounded-lg border border-slate-300 bg-slate-50/70 p-3.5 dark:border-slate-700 dark:bg-[#07111f]">
             <div class="font-mono font-semibold text-brand-700 dark:text-brand-400">POST /api/v1/verify/single</div>
-            <p class="mt-1 text-slate-600 dark:text-slate-300">Synchronous single-address verification for signup &amp; lead forms.</p>
+            <p class="mt-1 text-slate-600 dark:text-slate-300">Check one email live at signup or checkout before it enters your CRM.</p>
           </div>
-          <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-[#07111f]">
+          <div class="rounded-lg border border-slate-300 bg-slate-50/70 p-3.5 dark:border-slate-700 dark:bg-[#07111f]">
             <div class="font-mono font-semibold text-brand-700 dark:text-brand-400">POST /api/v1/verify/batch</div>
-            <p class="mt-1 text-slate-600 dark:text-slate-300">JSON array verification designed for Zapier, Make, n8n, and backend jobs.</p>
+            <p class="mt-1 text-slate-600 dark:text-slate-300">Verify JSON arrays from Zapier, Make, n8n, or your own background workers.</p>
           </div>
-          <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-[#07111f]">
+          <div class="rounded-lg border border-slate-300 bg-slate-50/70 p-3.5 dark:border-slate-700 dark:bg-[#07111f]">
             <div class="font-mono font-semibold text-brand-700 dark:text-brand-400">POST /api/v1/verify/bulk</div>
-            <p class="mt-1 text-slate-600 dark:text-slate-300">Multipart CSV upload dispatched across distributed IPv4 edge workers.</p>
+            <p class="mt-1 text-slate-600 dark:text-slate-300">Upload a multipart CSV and let our distributed IPv4 edge fleet process it fast.</p>
           </div>
-          <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-[#07111f]">
+          <div class="rounded-lg border border-slate-300 bg-slate-50/70 p-3.5 dark:border-slate-700 dark:bg-[#07111f]">
             <div class="font-mono font-semibold text-brand-700 dark:text-brand-400">GET /api/v1/user/jobs/:id</div>
-            <p class="mt-1 text-slate-600 dark:text-slate-300">Poll job status, counts, and completion state programmatically.</p>
+            <p class="mt-1 text-slate-600 dark:text-slate-300">Check live job progress, counts, and completion status from your backend.</p>
           </div>
         </div>
       </div>

@@ -3,79 +3,235 @@ import { PIPELINE_STAGES } from '@/data/features';
 
 interface Props {
   compact?: boolean;
+  darkBand?: boolean;
 }
 
-const { compact = false } = Astro.props;
+const { compact = false, darkBand = false } = Astro.props;
+
+const STAGE_TAGS = ['RFC 5322', 'PRE-SMTP', 'DNS / MX', 'REDIS QUEUE', 'TCP4 : 25', 'RETRY + SCORE'];
 ---
 
-<section class="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+<section class={`mx-auto max-w-6xl px-4 py-24 sm:px-6 ${darkBand ? 'text-white' : ''}`}>
   <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
-    <!-- Sticky Executive Overview + Active Stage Inspector -->
-    <div class="lg:sticky lg:top-24 lg:col-span-5" data-reveal="left">
-      <p data-i18n="pipeline.eyebrow" class="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-400">
-        Verification Architecture
+    <!-- Sticky Executive Overview + Interactive Stage Inspector -->
+    <div class="lg:sticky lg:top-24 lg:col-span-5">
+      <p class={`mb-2 text-xs font-semibold uppercase tracking-[0.08em] ${darkBand ? 'text-brand-400' : 'text-brand-700 dark:text-brand-400'}`}>
+        How It Works
       </p>
-      <h2 data-i18n="pipeline.title" class="mt-2 text-3xl font-semibold text-slate-900 dark:text-white sm:text-4xl">
-        Six deterministic stages from syntax to SMTP.
+      <h2
+        data-i18n="pipeline.title"
+        class={`text-3xl font-bold tracking-tight sm:text-4xl ${
+          darkBand ? 'text-white' : 'text-[#071829] dark:text-white'
+        }`}
+      >
+        Six real checks before you hit send.
       </h2>
-      <p data-i18n="pipeline.subtitle" class="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-        Every address is evaluated sequentially through RFC validation, disposable domain filtering, DNS resolution, and real IPv4 SMTP handshakes.
+      <p
+        data-i18n="pipeline.subtitle"
+        class={`mt-3.5 max-w-[48ch] text-base leading-relaxed ${
+          darkBand ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300'
+        }`}
+      >
+        From typo detection to live IPv4 SMTP handshakes, every address is checked step by step.
       </p>
 
-      <div class="corp-code-panel mt-7 rounded-xl p-5 text-slate-100">
-        <div class="flex items-center justify-between border-b border-slate-700/80 pb-3">
-          <span id="pipeline-live-title" class="font-mono text-xs font-semibold text-brand-300">
-            {PIPELINE_STAGES[0].title}
-          </span>
-          <span class="font-mono text-[11px] text-slate-400">STAGE TRACE</span>
+      <div class="mt-7 overflow-hidden rounded-2xl border border-white/12 bg-[#07101C] text-slate-100 shadow-elevated">
+        <div class="flex items-center justify-between border-b border-white/[0.16] bg-[#0B1726] px-5 py-3">
+          <div class="flex items-center gap-2">
+            <span class="h-2 w-2 rounded-full bg-brand-400" aria-hidden="true"></span>
+            <span id="pipeline-live-title" class="font-mono text-xs font-semibold text-brand-300">
+              STAGE {PIPELINE_STAGES[0].step} — {PIPELINE_STAGES[0].title}
+            </span>
+          </div>
+          <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400">Live trace</span>
         </div>
 
         <pre
           id="pipeline-live-trace"
-          class="mt-3 min-h-[76px] overflow-x-auto font-mono text-xs leading-relaxed text-slate-200"
+          class="min-h-[96px] overflow-x-auto px-5 py-4 font-mono text-xs leading-relaxed text-slate-200"
         >{PIPELINE_STAGES[0].trace}</pre>
 
-        <div class="mt-4 grid grid-cols-6 gap-1.5">
+        <div class="grid grid-cols-6 gap-1.5 border-t border-white/[0.16] bg-[#050C15] px-4 py-3">
           {
             PIPELINE_STAGES.map((stage, i) => (
-              <div
+              <button
+                type="button"
                 data-console-step={i}
-                class="rounded-md border border-slate-700 py-1 text-center font-mono text-[11px] font-medium text-slate-400 transition duration-200"
+                aria-label={`Inspect stage ${stage.step}: ${stage.title}`}
+                class="cursor-pointer rounded-md border border-white/12 py-1.5 text-center font-mono text-[11px] font-semibold text-slate-400 transition-colors hover:border-brand-400/60 hover:text-white"
               >
                 {stage.step}
-              </div>
+              </button>
             ))
           }
         </div>
       </div>
     </div>
 
-    <!-- Scrolling Stage Rows -->
-    <div class="space-y-3.5 lg:col-span-7">
-      {
-        PIPELINE_STAGES.map((stage, idx) => (
-          <div
-            data-pipeline-step={idx}
-            data-stage-title={`STAGE ${stage.step} — ${stage.title}`}
-            data-stage-trace={stage.trace}
-            data-reveal
-            data-delay={String(idx * 50)}
-            class="corp-card rounded-xl p-6 transition-all duration-200"
-          >
-            <div class="flex items-start gap-4">
-              <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-brand-200 bg-brand-50 font-mono text-xs font-semibold text-brand-700 dark:border-brand-700 dark:bg-brand-900/40 dark:text-brand-300">
-                {stage.step}
-              </span>
-              <div>
-                <h3 class="text-base font-semibold text-slate-900 dark:text-white">{stage.title}</h3>
-                <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {compact ? stage.summary : stage.detail}
-                </p>
+    <!-- Connected Vertical Protocol Timeline -->
+    <div class="lg:col-span-7">
+      <ol
+        data-pipeline-list
+        data-dark-band={darkBand ? 'true' : 'false'}
+        class={`divide-y rounded-2xl border ${
+          darkBand
+            ? 'divide-white/[0.13] border-white/[0.16] bg-[#0B1422]'
+            : 'divide-slate-300 border-slate-300 bg-white dark:divide-white/[0.13] dark:border-white/[0.16] dark:bg-[#0D1520]'
+        }`}
+      >
+        {
+          PIPELINE_STAGES.map((stage, idx) => (
+            <li
+              data-pipeline-step={idx}
+              data-stage-title={`STAGE ${stage.step} — ${stage.title}`}
+              data-stage-trace={stage.trace}
+              class={`group relative cursor-pointer px-5 py-6 transition-colors duration-150 first:rounded-t-2xl last:rounded-b-2xl sm:px-6 ${
+                darkBand ? 'hover:bg-white/[0.03]' : 'hover:bg-slate-50 dark:hover:bg-white/[0.03]'
+              }`}
+            >
+              {/* Top connector segment — exact center of h-8 w-8 circle (px-5/6 + 16px, py-6 + mt-0.5 + 16px = 42px) */}
+              <span
+                aria-hidden="true"
+                class={`pointer-events-none absolute left-9 top-0 h-[42px] w-px -translate-x-1/2 group-first:hidden sm:left-10 ${
+                  darkBand ? 'bg-brand-400/35' : 'bg-slate-300 dark:bg-brand-400/30'
+                }`}
+              />
+              {/* Bottom connector segment */}
+              <span
+                aria-hidden="true"
+                class={`pointer-events-none absolute bottom-0 left-9 top-[42px] w-px -translate-x-1/2 group-last:hidden sm:left-10 ${
+                  darkBand ? 'bg-brand-400/35' : 'bg-slate-300 dark:bg-brand-400/30'
+                }`}
+              />
+
+              <div class="flex items-start gap-4">
+                <span
+                  data-step-badge={idx}
+                  class={`relative z-10 mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-bold transition-colors duration-150 ${
+                    darkBand
+                      ? 'border-brand-400/45 bg-[#0B1422] text-brand-300'
+                      : 'border-brand-300 bg-white text-brand-700 dark:border-brand-500/45 dark:bg-[#0D1520] dark:text-brand-300'
+                  }`}
+                >
+                  {stage.step}
+                </span>
+
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class={`text-base font-semibold ${darkBand ? 'text-white' : 'text-[#071829] dark:text-white'}`}>
+                      {stage.title}
+                    </h3>
+                    <span
+                      class={`rounded-md px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                        darkBand
+                          ? 'border border-white/[0.16] bg-white/[0.04] text-brand-300'
+                          : 'border border-slate-300 bg-slate-50 text-slate-600 dark:border-white/[0.16] dark:bg-white/[0.04] dark:text-brand-300'
+                      }`}
+                    >
+                      {STAGE_TAGS[idx]}
+                    </span>
+                  </div>
+                  <p class={`mt-1.5 text-sm leading-relaxed ${darkBand ? 'text-slate-300' : 'text-slate-600 dark:text-slate-300'}`}>
+                    {compact ? stage.summary : stage.detail}
+                  </p>
+                </div>
               </div>
-            </div>
-          </div>
-        ))
-      }
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </div>
 </section>
+
+<script is:inline>
+  (() => {
+    const list = document.querySelector('[data-pipeline-list]');
+    const cards = Array.from(document.querySelectorAll('[data-pipeline-step]'));
+    const badges = Array.from(document.querySelectorAll('[data-step-badge]'));
+    const buttons = Array.from(document.querySelectorAll('[data-console-step]'));
+    const traceEl = document.getElementById('pipeline-live-trace');
+    const titleEl = document.getElementById('pipeline-live-title');
+    if (!cards.length || !traceEl || !titleEl) return;
+
+    const isDarkBand = list && list.getAttribute('data-dark-band') === 'true';
+    let userLocked = false;
+    let lockTimer = null;
+
+    const activate = (idx) => {
+      cards.forEach((c, i) => {
+        if (isDarkBand) {
+          c.classList.toggle('bg-brand-500/[0.09]', i === idx);
+        } else {
+          c.classList.toggle('bg-brand-50/70', i === idx);
+          c.classList.toggle('dark:bg-brand-950/45', i === idx);
+        }
+      });
+
+      badges.forEach((badge, i) => {
+        const active = i === idx;
+        badge.classList.toggle('bg-brand-500', active);
+        badge.classList.toggle('text-[#040A12]', active);
+        badge.classList.toggle('border-brand-400', active);
+        if (isDarkBand) {
+          badge.classList.toggle('bg-[#0B1422]', !active);
+          badge.classList.toggle('text-brand-300', !active);
+          badge.classList.toggle('border-brand-400/45', !active);
+        } else {
+          badge.classList.toggle('bg-white', !active);
+          badge.classList.toggle('text-brand-700', !active);
+          badge.classList.toggle('border-brand-300', !active);
+          badge.classList.toggle('dark:bg-[#0D1520]', !active);
+          badge.classList.toggle('dark:text-brand-300', !active);
+          badge.classList.toggle('dark:border-brand-500/45', !active);
+        }
+      });
+
+      buttons.forEach((b, i) => {
+        const active = i === idx;
+        b.classList.toggle('bg-brand-500', active);
+        b.classList.toggle('text-[#040A12]', active);
+        b.classList.toggle('border-brand-400', active);
+        b.classList.toggle('text-slate-400', !active);
+        b.classList.toggle('border-white/12', !active);
+      });
+
+      const activeCard = cards[idx];
+      if (activeCard) {
+        titleEl.textContent = activeCard.getAttribute('data-stage-title') || '';
+        traceEl.textContent = activeCard.getAttribute('data-stage-trace') || '';
+      }
+    };
+
+    const handleUserSelect = (idx) => {
+      userLocked = true;
+      activate(idx);
+      if (lockTimer) clearTimeout(lockTimer);
+      lockTimer = setTimeout(() => {
+        userLocked = false;
+      }, 2500);
+    };
+
+    cards.forEach((c, i) => c.addEventListener('click', () => handleUserSelect(i)));
+    buttons.forEach((b, i) => b.addEventListener('click', () => handleUserSelect(i)));
+
+    if ('IntersectionObserver' in window) {
+      const pio = new IntersectionObserver(
+        (entries) => {
+          if (userLocked) return;
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const idx = Number(entry.target.getAttribute('data-pipeline-step') || '0');
+              activate(idx);
+              break;
+            }
+          }
+        },
+        { threshold: 0.65, rootMargin: '-18% 0px -30% 0px' }
+      );
+      cards.forEach((card) => pio.observe(card));
+    }
+
+    activate(0);
+  })();
+</script>

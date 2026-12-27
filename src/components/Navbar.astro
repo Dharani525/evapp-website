@@ -9,31 +9,53 @@ const navKeyMap: Record<string, string> = {
   '/integrations': 'nav.integrations',
   '/api': 'nav.api',
   '/pricing': 'nav.pricing',
+  '/help': 'nav.help',
   '/security': 'nav.security',
 };
 ---
 
-<header class="sticky top-0 z-40 border-b border-slate-200/75 bg-white/75 backdrop-blur-md backdrop-saturate-150 shadow-[0_1px_12px_rgba(15,23,42,0.04)] dark:border-slate-800/80 dark:bg-[#07111f]/75 dark:shadow-[0_1px_12px_rgba(0,0,0,0.35)]">
-  <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-    <div class="flex items-center gap-6">
-      <a href="/" class="inline-flex items-center rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500/40">
-        <img
-          src="/logo.png"
-          alt="SYFER25"
-          width="116"
-          height="28"
-          class="h-6 w-auto object-contain sm:h-[26px] dark:hidden"
-        />
-        <img
-          src="/logo-white.png"
-          alt="SYFER25"
-          width="116"
-          height="28"
-          class="hidden h-6 w-auto object-contain sm:h-[26px] dark:block"
-        />
+<header class="sticky top-0 z-40 border-b border-white/[0.16] bg-[#050C15]/95 backdrop-blur-sm">
+  <div class="mx-auto flex min-h-[60px] max-w-6xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
+    <div class="flex items-center gap-7">
+      <a href="/" class="group inline-flex items-center gap-2.5 rounded-md focus:outline-none focus:ring-2 focus:ring-white/30" aria-label="SYFER25 home">
+        <svg viewBox="0 0 36 36" class="h-7 w-7 shrink-0" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="syfer-nav-grad" x1="5" y1="33" x2="31" y2="4" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#0E7DB8" />
+              <stop offset="55%" stop-color="#14A69A" />
+              <stop offset="100%" stop-color="#28B88D" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M18 3.5L6.5 8.5V17.5C6.5 25.1 11.4 31.4 18 33.5C24.6 31.4 29.5 25.1 29.5 17.5V15.5M29.5 11.5V8.5L18 3.5Z"
+            stroke="url(#syfer-nav-grad)"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M21.2 19.5V15.2C21.2 13.4 19.8 12 18 12C15.6 12 13.8 13.9 13.8 16.4C13.8 19.1 15.7 21.2 18.4 21.2C19.8 21.2 21 20.6 21.8 19.6"
+            stroke="#FFFFFF"
+            stroke-width="2.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M15.8 20.6L19.2 23.6L26.2 16.2"
+            stroke="#28B88D"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span
+          class="font-display text-[17px] font-extrabold tracking-[-0.01em] bg-gradient-to-r from-[#5dd9c5] to-[#28b89a] bg-clip-text text-transparent transition-opacity duration-150 group-hover:opacity-90"
+          translate="no"
+        >
+          SYFER25
+        </span>
       </a>
 
-      <nav class="hidden items-center gap-0.5 lg:flex">
+      <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
         {
           NAV_LINKS.map((link) => {
             const isActive = currentPath === link.href;
@@ -41,10 +63,11 @@ const navKeyMap: Record<string, string> = {
               <a
                 href={link.href}
                 data-i18n={navKeyMap[link.href]}
-                class={`rounded-md px-2.5 py-1 text-[13px] font-medium transition ${
+                aria-current={isActive ? 'page' : undefined}
+                class={`rounded-lg px-3 py-1.5 text-[13px] font-medium transition ${
                   isActive
-                    ? 'bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
+                    ? 'bg-white/[0.12] text-white font-semibold'
+                    : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
                 }`}
               >
                 {link.label}
@@ -58,18 +81,18 @@ const navKeyMap: Record<string, string> = {
     <div class="flex items-center gap-2">
       <ThemeLangControls client:load />
 
-      <div class="hidden items-center gap-1.5 md:flex">
+      <div class="hidden items-center gap-2 md:flex">
         <a
           href={SITE.loginUrl}
           data-i18n="nav.signin"
-          class="rounded-md px-2.5 py-1.5 text-[13px] font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+          class="rounded-lg px-3 py-1.5 text-[13px] font-medium text-slate-300 transition hover:bg-white/[0.06] hover:text-white"
         >
           Sign in
         </a>
         <a
           href={SITE.registerUrl}
           data-i18n="nav.start"
-          class="inline-flex items-center gap-1 rounded-md bg-brand-600 px-3.5 py-1.5 text-[13px] font-semibold text-white shadow-sm transition hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-400"
+          class="inline-flex items-center gap-1 rounded-lg bg-white px-4 py-2 text-[13px] font-semibold text-[#05070C] shadow-sm transition hover:bg-slate-200"
         >
           Start free
         </a>

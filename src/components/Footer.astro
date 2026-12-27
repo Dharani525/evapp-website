@@ -4,19 +4,50 @@ import { SITE } from '@/data/site';
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-800 dark:bg-[#050d18] dark:text-slate-400">
+<footer class="border-t border-slate-300 bg-[#F5F6F8] text-slate-600 dark:border-white/[0.13] dark:bg-[#090C11] dark:text-slate-400">
   <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
     <div class="grid gap-10 md:grid-cols-5">
       <div class="md:col-span-2">
-        <a href="/" class="inline-flex items-center rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500/40">
-          <img src="/logo.png" alt="SYFER25" class="h-8 w-auto object-contain dark:hidden" />
-          <img src="/logo-white.png" alt="SYFER25" class="hidden h-8 w-auto object-contain dark:block" />
+        <a href="/" class="inline-flex items-center rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/30 dark:focus:ring-white/30" aria-label="SYFER25 home">
+          <img src="/logo.png" alt="SYFER25" width="148" height="32" loading="lazy" class="h-8 w-auto object-contain dark:hidden" />
+          <span class="hidden items-center gap-2.5 dark:inline-flex">
+            <svg viewBox="0 0 36 36" class="h-7 w-7 shrink-0" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="syfer-foot-grad" x1="5" y1="33" x2="31" y2="4" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0E7DB8" />
+                  <stop offset="55%" stop-color="#14A69A" />
+                  <stop offset="100%" stop-color="#28B88D" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M18 3.5L6.5 8.5V17.5C6.5 25.1 11.4 31.4 18 33.5C24.6 31.4 29.5 25.1 29.5 17.5V15.5M29.5 11.5V8.5L18 3.5Z"
+                stroke="url(#syfer-foot-grad)"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M21.2 19.5V15.2C21.2 13.4 19.8 12 18 12C15.6 12 13.8 13.9 13.8 16.4C13.8 19.1 15.7 21.2 18.4 21.2C19.8 21.2 21 20.6 21.8 19.6"
+                stroke="#FFFFFF"
+                stroke-width="2.2"
+                stroke-linecap="round"
+              />
+              <path
+                d="M15.8 20.6L19.2 23.6L26.2 16.2"
+                stroke="#28B88D"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="font-display text-base font-extrabold tracking-tight text-white">SYFER25</span>
+          </span>
         </a>
         <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-          Enterprise email verification and list hygiene powered by {SITE.engineName}. Strict IPv4 SMTP verification with transparent scoring.
+          Clean your lists, block fake signups, and protect your sender reputation with {SITE.engineName}. Strict IPv4 SMTP verification and honest 100 / 50 / 0 scoring.
         </p>
         <p class="mt-3 text-xs font-medium text-slate-500 dark:text-slate-400">
-          Portal: <a href={SITE.portalUrl} class="text-brand-700 hover:underline dark:text-brand-400">evapp.syfer25.com</a>
+          Portal: <a href={SITE.portalUrl} class="font-mono text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-900 dark:text-white dark:decoration-slate-700 dark:hover:decoration-white">evapp.syfer25.com</a>
         </p>
       </div>
 
@@ -26,6 +57,7 @@ const year = new Date().getFullYear();
           <li><a href="/features" data-i18n="nav.features" class="hover:text-brand-700 dark:hover:text-brand-300">Features</a></li>
           <li><a href="/integrations" data-i18n="nav.integrations" class="hover:text-brand-700 dark:hover:text-brand-300">Integrations</a></li>
           <li><a href="/pricing" data-i18n="nav.pricing" class="hover:text-brand-700 dark:hover:text-brand-300">Pricing</a></li>
+          <li><a href="/help" data-i18n="nav.help" class="hover:text-brand-700 dark:hover:text-brand-300">Help Docs</a></li>
           <li><a href="/security" data-i18n="nav.security" class="hover:text-brand-700 dark:hover:text-brand-300">Security</a></li>
         </ul>
       </div>
@@ -51,7 +83,7 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400 sm:flex-row sm:items-center">
+    <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-300 pt-6 text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400 sm:flex-row sm:items-center">
       <span>&copy; {year} {SITE.name}. Built on {SITE.engineName}.</span>
       <div class="flex items-center gap-5">
         <a href="/security" class="hover:text-slate-900 dark:hover:text-white">Security &amp; Privacy</a>

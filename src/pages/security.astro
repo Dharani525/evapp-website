@@ -1,55 +1,60 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import SyferIcon, { type IconName } from '@/components/SyferIcon.astro';
 import { SITE } from '@/data/site';
 
-const PILLARS = [
+const PILLARS: { title: string; detail: string; icon: IconName }[] = [
   {
-    title: 'Multi-Tenant Logical Isolation',
+    title: 'Strict Multi-Tenant Isolation',
     detail:
-      'Every job, API key, integration, and verification result is scoped strictly by tenant_id across PostgreSQL and Redis.',
+      'Every job, API key, integration, and verification result is isolated by tenant_id across PostgreSQL and Redis—so your workspace data stays strictly yours.',
+    icon: 'database',
   },
   {
     title: 'Encrypted Integration Secrets',
     detail:
-      'Connected CRM/ESP credentials are encrypted at rest with AES-256-GCM, and webhook URLs are protected with dial-time SSRF validation.',
+      'We encrypt connected CRM and ESP credentials at rest with AES-256-GCM, and guard outbound webhooks with dial-time SSRF validation.',
+    icon: 'key',
   },
   {
     title: 'Alphanumeric 2-Step Verification',
     detail:
-      'Workspaces support 6-character cryptographically random alphanumeric 2FA OTPs and role-based team invitations.',
+      'Protect team access with 6-character cryptographically random alphanumeric 2FA OTPs and role-based workspace invitations.',
+    icon: 'smartphone',
   },
   {
-    title: 'Strict IPv4 Edge Isolation',
+    title: 'Isolated IPv4 Edge Workers',
     detail:
-      'Edge SMTP workers operate outbound-only on port 25 over IPv4 (tcp4), while database and Redis ports remain strictly internal.',
+      'Our edge SMTP workers make outbound-only port 25 connections over IPv4 (tcp4), while your database and Redis ports stay locked behind internal boundaries.',
+    icon: 'network',
   },
   {
-    title: 'GDPR Compliance & Data Hygiene',
+    title: 'GDPR Compliance & Auto Cleanup',
     detail:
-      'Built-in GDPR data erasure support paired with automated cleanup of temporary upload artifacts and expired cache partitions.',
+      'Built-in GDPR data erasure comes paired with automatic cleanup of temporary upload files and expired cache partitions.',
+    icon: 'trash',
   },
   {
-    title: 'Zero Runtime External Feed Reliance',
+    title: 'Zero External Feed Reliance',
     detail:
-      'Disposable and free-provider domain intelligence is curated and stored locally—no external runtime fetches in production.',
+      'Our disposable and free-provider intelligence is curated and stored locally—we never query outside feeds with your addresses at runtime.',
+    icon: 'hard-drive',
   },
 ];
 ---
 
 <BaseLayout
   title={`Security, Architecture & GDPR — ${SITE.name}`}
-  description="How SYFER25 protects tenant isolation, encrypted credentials, 2FA access, and GDPR compliance."
+  description="Learn how SYFER25 safeguards your data with strict multi-tenant isolation, AES-256-GCM encryption, 2FA, and GDPR compliance."
 >
-  <section class="corp-hero-surface border-b border-slate-200 dark:border-slate-800">
-    <div class="mx-auto max-w-6xl px-4 pt-9 pb-12 sm:px-6" data-reveal>
-      <p data-i18n="nav.security" class="text-xs font-semibold uppercase tracking-wider text-brand-700 dark:text-brand-400">
-        Security &amp; Trust
-      </p>
-      <h1 class="mt-2 max-w-3xl text-4xl font-bold text-slate-900 dark:text-white sm:text-5xl">
-        Defense in depth from edge workers to database.
+  <section class="flagship-hero relative overflow-hidden border-b border-white/[0.13] text-white">
+    <div class="flagship-grid pointer-events-none absolute inset-0"></div>
+    <div class="relative mx-auto max-w-6xl px-4 pt-12 pb-14 sm:px-6">
+      <h1 class="max-w-3xl text-4xl font-extrabold text-white sm:text-5xl">
+        Built for security from our edge workers to your database.
       </h1>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-        {SITE.name} is built on {SITE.engineName} with defense-in-depth infrastructure controls, encrypted credential storage, and strict tenant boundaries.
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-300">
+        Your customer lists are sensitive. We engineered {SITE.name} on {SITE.engineName} with layered infrastructure security, encrypted secrets, and strict workspace isolation from day one.
       </p>
     </div>
   </section>
@@ -57,10 +62,12 @@ const PILLARS = [
   <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
-        PILLARS.map((pillar, idx) => (
-          <div class="corp-card rounded-xl p-6" data-reveal data-delay={String(idx * 50)}>
-            <div class="mb-2.5 font-mono text-xs font-semibold text-brand-700 dark:text-brand-400">0{idx + 1}</div>
-            <h2 class="text-base font-semibold text-slate-900 dark:text-white">{pillar.title}</h2>
+        PILLARS.map((pillar) => (
+          <div class="corp-card rounded-2xl p-6">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand-200 bg-brand-50 text-brand-700 dark:border-brand-500/30 dark:bg-brand-950/60 dark:text-brand-300">
+              <SyferIcon name={pillar.icon} class="h-5 w-5" />
+            </span>
+            <h2 class="mt-4 text-base font-semibold text-[#0A0D12] dark:text-white">{pillar.title}</h2>
             <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{pillar.detail}</p>
           </div>
         ))
@@ -69,17 +76,17 @@ const PILLARS = [
 
     <div
       data-reveal
-      class="mt-12 flex flex-col items-start justify-between gap-4 rounded-xl bg-brand-950 p-8 text-white dark:border dark:border-slate-800 sm:flex-row sm:items-center"
+      class="saas-dark-band mt-12 flex flex-col items-start justify-between gap-4 rounded-2xl border border-white/[0.16] p-8 text-white sm:flex-row sm:items-center"
     >
       <div>
-        <h3 class="text-lg font-semibold">Manage workspace security settings</h3>
-        <p class="mt-1 text-sm text-brand-200">
-          Enable personal 2FA, rotate API keys, and audit team access inside your Syfer portal.
+        <h3 class="text-lg font-semibold">Lock down your workspace security</h3>
+        <p class="mt-1 text-sm text-slate-300">
+          Turn on 2FA, rotate API keys, and review team access right inside your Syfer portal.
         </p>
       </div>
       <a
         href={SITE.loginUrl}
-        class="shrink-0 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-brand-950 transition hover:bg-brand-50"
+        class="shrink-0 rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-slate-200"
       >
         Sign in to Portal →
       </a>
